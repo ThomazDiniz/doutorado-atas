@@ -19,7 +19,6 @@
         Relatório inicial dos dois caminhos testados no piloto em Java: detectar bugs de refatoração rapidamente com Modelos de Decisão e corrigir esses bugs sem desfazer a refatoração.
       </p>
       <div class="meta-row">
-        <span class="badge warn">Em revisão</span>
         <span><strong>Executado em:</strong> 23/12/2026</span>
         <span><strong>Base:</strong> 15 casos Java (Java 21 + JUnit 5)</span>
         <span><strong>Custo total:</strong> ~US$ 0,07</span>
@@ -66,7 +65,8 @@
       </p>
 
       <details class="fold">
-        <summary>Ver os 15 casos do piloto</summary>
+        <summary>Ver os 15 casos do piloto (clique em qualquer caso para abrir o código)</summary>
+        <p style="margin-bottom: 0.65rem;"><a href="casos.html"><strong>Abrir página completa com os 15 casos lado a lado →</strong></a></p>
         <div class="table-wrap" style="margin-bottom: 0;">
           <table>
             <thead>
@@ -79,21 +79,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>p01_ce_7</code></td><td>Erro de Compilação</td><td>Eclipse</td><td>Move Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
-              <tr><td><code>p02_ce_11</code></td><td>Erro de Compilação</td><td>Eclipse</td><td>Pull Up Method</td><td><code>TopLevelClassProcessor</code></td></tr>
-              <tr><td><code>p03_ce_74</code></td><td>Erro de Compilação</td><td>IntelliJ</td><td>Extract Method</td><td><code>InnerClassProcessor</code></td></tr>
-              <tr><td><code>p04_ce_130</code></td><td>Erro de Compilação</td><td>IntelliJ</td><td>Inline Method</td><td><code>TopLevelClassProcessor</code></td></tr>
-              <tr><td><code>p05_ce_9</code></td><td>Erro de Compilação</td><td>NetBeans</td><td>Push Down Field</td><td><code>TopLevelClassProcessor</code></td></tr>
-              <tr><td><code>p06_bc_12</code></td><td>Mudança de Comportamento</td><td>Eclipse</td><td>Push Down Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
-              <tr><td><code>p07_bc_10</code></td><td>Mudança de Comportamento</td><td>Eclipse</td><td>Pull Up Method</td><td><code>InnerClassProcessor</code></td></tr>
-              <tr><td><code>p08_bc_72</code></td><td>Mudança de Comportamento</td><td>IntelliJ</td><td>Change Method Signature</td><td><code>AddFieldProcessor</code></td></tr>
-              <tr><td><code>p09_bc_315</code></td><td>Mudança de Comportamento</td><td>IntelliJ</td><td>Extract Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
-              <tr><td><code>p10_bc_4</code></td><td>Mudança de Comportamento</td><td>NetBeans</td><td>Encapsulate Field</td><td><code>AddFieldProcessor</code></td></tr>
-              <tr><td><code>p11_ok_11</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Move Method</td><td><code>CommentsProcessor</code></td></tr>
-              <tr><td><code>p12_ok_21</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Pull Up Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
-              <tr><td><code>p13_ok_31</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Push Down Method</td><td><code>TopLevelClassProcessor</code></td></tr>
-              <tr><td><code>p14_ok_6</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Encapsulate Field</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
-              <tr><td><code>p15_ok_26</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Push Down Field</td><td><code>JavaImportInjector</code></td></tr>
+              <tr><td><a href="casos.html#p01_ce_7"><code>p01_ce_7</code></a></td><td>Erro de Compilação</td><td>Eclipse</td><td><a href="casos.html#p01_ce_7">Move Method</a></td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p02_ce_11"><code>p02_ce_11</code></a></td><td>Erro de Compilação</td><td>Eclipse</td><td><a href="casos.html#p02_ce_11">Pull Up Method</a></td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p03_ce_74"><code>p03_ce_74</code></a></td><td>Erro de Compilação</td><td>IntelliJ</td><td><a href="casos.html#p03_ce_74">Extract Method</a></td><td><code>InnerClassProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p04_ce_130"><code>p04_ce_130</code></a></td><td>Erro de Compilação</td><td>IntelliJ</td><td><a href="casos.html#p04_ce_130">Inline Method</a></td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p05_ce_9"><code>p05_ce_9</code></a></td><td>Erro de Compilação</td><td>NetBeans</td><td><a href="casos.html#p05_ce_9">Push Down Field</a></td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p06_bc_12"><code>p06_bc_12</code></a></td><td>Mudança de Comportamento</td><td>Eclipse</td><td><a href="casos.html#p06_bc_12">Push Down Method</a></td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p07_bc_10"><code>p07_bc_10</code></a></td><td>Mudança de Comportamento</td><td>Eclipse</td><td><a href="casos.html#p07_bc_10">Pull Up Method</a></td><td><code>InnerClassProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p08_bc_72"><code>p08_bc_72</code></a></td><td>Mudança de Comportamento</td><td>IntelliJ</td><td><a href="casos.html#p08_bc_72">Change Method Signature</a></td><td><code>AddFieldProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p09_bc_315"><code>p09_bc_315</code></a></td><td>Mudança de Comportamento</td><td>IntelliJ</td><td><a href="casos.html#p09_bc_315">Extract Method</a></td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p10_bc_4"><code>p10_bc_4</code></a></td><td>Mudança de Comportamento</td><td>NetBeans</td><td><a href="casos.html#p10_bc_4">Encapsulate Field</a></td><td><code>AddFieldProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p11_ok_11"><code>p11_ok_11</code></a></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td><a href="casos.html#p11_ok_11">Move Method</a></td><td><code>CommentsProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p12_ok_21"><code>p12_ok_21</code></a></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td><a href="casos.html#p12_ok_21">Pull Up Method</a></td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p13_ok_31"><code>p13_ok_31</code></a></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td><a href="casos.html#p13_ok_31">Push Down Method</a></td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p14_ok_6"><code>p14_ok_6</code></a></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td><a href="casos.html#p14_ok_6">Encapsulate Field</a></td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><a href="casos.html#p15_ok_26"><code>p15_ok_26</code></a></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td><a href="casos.html#p15_ok_26">Push Down Field</a></td><td><code>JavaImportInjector</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -109,13 +109,45 @@
         em ~0,3 segundo) conseguem detectar ou filtrar esses bugs?
       </p>
       <p>
-        Para cada caso, fizemos <strong>uma única chamada</strong> enviando o nome da refatoração, o código original e o código
-        refatorado (sem os testes), junto com duas perguntas diretas:
+        <strong>O que é passado como parâmetro:</strong> para cada caso, fazemos <strong>uma única chamada</strong> à API passando
+        três parâmetros principais (assim o modelo lê o código uma só vez e responde às duas perguntas em paralelo):
       </p>
-      <ol>
-        <li><strong>Compilação:</strong> o código refatorado quebra no <code>javac</code> do Java 21?</li>
-        <li><strong>Comportamento:</strong> assumindo que os dois compilam, algum cliente percebe mudança de comportamento? (ignorando comentários, variáveis não usadas e reflexão).</li>
-      </ol>
+      <ul>
+        <li><strong><code>model</code>:</strong> identificador do Modelo de Decisão (<code>jev-1.13.0</code>, <code>gpt-6-luna</code> ou <code>tev1:4b</code>).</li>
+        <li><strong><code>state</code> (ou <code>input</code> na OpenAI):</strong> um texto único contendo o nome da refatoração pretendida, todos os arquivos <code>.java</code> do código original (<code>code1</code>) e todos os arquivos <code>.java</code> do código refatorado (<code>code2</code>), sempre <em>sem</em> os arquivos de teste.</li>
+        <li><strong><code>questions</code>:</strong> lista com as 2 perguntas fechadas avaliadas juntas sobre esse código:
+          <ol style="margin-top: 0.3rem; margin-bottom: 0;">
+            <li><strong><code>compilation_error</code> (Compilação):</strong> o código refatorado quebra no <code>javac</code> do Java 21 enquanto o original compila?</li>
+            <li><strong><code>behavior_change</code> (Comportamento):</strong> assumindo que os dois compilam, algum cliente percebe mudança de comportamento na API pública comum? (excluindo explicitamente comentários, variáveis/campos/imports mortos e reflexão).</li>
+          </ol>
+        </li>
+      </ul>
+
+      <details class="fold">
+        <summary>Ver exemplo real da requisição enviada e da resposta (caso <code>p02_ce_11</code>)</summary>
+        <p><strong>Requisição enviada</strong> (formato <code>/v1/systemone</code> usado em <code>jev-1.13.0</code> e <code>tev1:4b</code>; no endpoint <code>/v1/decisions</code> da OpenAI os mesmos conteúdos vão nos campos <code>input</code> e <code>questions</code> como lista com <code>"type": "predicate"</code>):</p>
+<pre><code>{
+  "model": "jev-1.13.0",
+  "state": "Intended Java refactoring: Pull Up Method\n\n=== ORIGINAL PROGRAM (code1) ===\n// File: A.java\npublic class A {\n  public long k(){\n    return 3;\n  }\n}\n\n// File: B.java\npublic class B extends A {\n  public long m(){\n    return B.this.k();\n  }\n}\n\n=== REFACTORED PROGRAM (code2) ===\n// File: A.java\npublic class A {\n  public long k(){\n    return 3;\n  }\n  public long m(){\n    return B.this.k();\n  }\n}\n\n// File: B.java\npublic class B extends A {\n}\n",
+  "questions": {
+    "compilation_error": {
+      "type": "noul",
+      "instructions": "[Compilation Error After Refactoring] Definition: The refactored Java program (code2) fails to compile under standard Java 21 (javac), whereas the original Java program (code1) compiles cleanly. Guidance and exceptions: Answer YES if code2 introduces any Java compilation error... Answer NO if code2 compiles cleanly under Java 21..."
+    },
+    "behavior_change": {
+      "type": "noul",
+      "instructions": "[Observable Behavior Change After Refactoring] Definition: Assuming both code1 and code2 compile cleanly, there exists at least one client call to public APIs common to both versions that produces different observable behavior... Explicit exceptions (answer NO): reflection, private member renames, comments, unused variables/fields/imports, or dead helper classes."
+    }
+  }
+}</code></pre>
+        <p><strong>Resposta retornada pelo modelo</strong> (escore contínuo de <code>0</code> a <code>1</code> para cada pergunta, no caso <a href="casos.html#p02_ce_11"><code>p02_ce_11</code></a>):</p>
+<pre style="margin-bottom: 0;"><code>{
+  "answers": {
+    "compilation_error": { "noul": 0.92 },
+    "behavior_change":   { "noul": 0.30 }
+  }
+}</code></pre>
+      </details>
 
       <h3>2.1 Resultado nos 15 casos base (3 repetições = 135 chamadas)</h3>
       <p>
@@ -193,7 +225,7 @@
       </figure>
 
       <ul>
-        <li><strong>Sensibilidade ao ruído cosmético:</strong> o <code>GPT Decisions</code> foi o mais instável sob Spoon — em <code>p02_ce_11</code> a nota despencou de <code>0,75</code> para <code>0,25</code> e em <code>p03_ce_74</code> saltou de <code>0,29</code> para <code>0,86</code> só por inserir uma classe interna sem uso. Já <code>Jev 1.13</code> e <code>Tev1 4B</code> tiveram 3 trocas cada, mas todas perto da zona cinzenta de <code>0,5</code> (nenhuma virada radical).</li>
+        <li><strong>Sensibilidade ao ruído cosmético:</strong> o <code>GPT Decisions</code> foi o mais instável sob Spoon — em <a href="casos.html#p02_ce_11"><code>p02_ce_11</code></a> a nota despencou de <code>0,75</code> para <code>0,25</code> e em <a href="casos.html#p03_ce_74"><code>p03_ce_74</code></a> saltou de <code>0,29</code> para <code>0,86</code> só por inserir uma classe interna sem uso. Já <code>Jev 1.13</code> e <code>Tev1 4B</code> tiveram 3 trocas cada, mas todas perto da zona cinzenta de <code>0,5</code> (nenhuma virada radical).</li>
         <li><strong>Nos 8 diffs reais sem build:</strong> dos 4 diffs considerados válidos no Artigo 3, <code>Jev 1.13</code> e <code>Tev1 4B</code> não dispararam nenhum falso alarme, enquanto o <code>GPT Decisions</code> disparou <strong>2 falsos alarmes altos</strong> (<code>0,82/0,86</code> e <code>0,93</code>). Nos 4 diffs inconclusivos (<code>UNKNOWN</code>), os 3 modelos ficaram abaixo de <code>0,49</code> em ~0,3 s.</li>
         <li><strong>Economia em escala (projetando para os 276 casos do Artigo 3):</strong> usando o funil <code>javac</code> (elimina 185 erros de compilação de graça) → Modelo de Decisão nos 91 casos que compilam (~25–34 segundos e menos de US$ 0,01) → modelo generativo + JUnit só nos ~40–50 casos suspeitos, cortamos cerca de <strong>82% das chamadas caras</strong>.</li>
       </ul>
@@ -280,14 +312,14 @@
       </div>
 
       <p style="font-size: 0.9rem; color: var(--muted);">
-        * No Gemini (camada gratuita), 2 casos em cada cenário ficaram sem patch por instabilidade temporária do servidor do Google (erro <code>HTTP 503</code>), não por erro de código. Em todas as 8 respostas recebidas com feedback (incluindo os 5 casos de mudança de comportamento), ele acertou de primeira e preservou a refatoração.
+        * No Gemini (camada gratuita), 2 casos em cada cenário ficaram sem patch por instabilidade temporária do servidor do Google (erro <code>HTTP 503</code>), não por erro de código (<a href="casos.html#p02_ce_11"><code>p02_ce_11</code></a>, <a href="casos.html#p07_bc_10"><code>p07_bc_10</code></a>, <a href="casos.html#p04_ce_130"><code>p04_ce_130</code></a> e <a href="casos.html#p05_ce_9"><code>p05_ce_9</code></a>). Em todas as 8 respostas recebidas com feedback (incluindo os 5 casos de mudança de comportamento), ele acertou de primeira e preservou a refatoração.
       </p>
 
       <div class="callout warn">
         <p>
           <strong>Principal lição do Caminho do Reparo:</strong> olhar apenas para <em>"compilou e passou no teste"</em> engana.
           No <code>gpt-4.1</code>, o feedback levou o resultado aparente para <strong>10/10</strong>, mas a checagem de anti-reversão
-          mostrou que em <strong>4 situações</strong> (<code>p01_ce_7</code> e <code>p07_bc_10</code> nos dois cenários) o modelo só
+          mostrou que em <strong>4 situações</strong> (<a href="casos.html#p01_ce_7"><code>p01_ce_7</code></a> e <a href="casos.html#p07_bc_10"><code>p07_bc_10</code></a> nos dois cenários) o modelo só
           resolveu o teste desfazendo a refatoração.
         </p>
       </div>
@@ -295,7 +327,7 @@
       <details class="fold">
         <summary>Ver exemplos reais de código flagrados pela checagem anti-reversão</summary>
 
-        <p><strong>1) <code>p07_bc_10</code> (Pull Up Method · Com feedback):</strong> na 2ª tentativa, o <code>gpt-4.1</code> deixou <code>m()</code> em <code>A.java</code>, mas colocou <code>@Override public int m() { return super.k(); }</code> de volta em <code>B.java</code> — na prática, desfez o <em>Pull Up Method</em> para fazer o teste passar:</p>
+        <p><strong>1) <a href="casos.html#p07_bc_10"><code>p07_bc_10</code></a> (Pull Up Method · Com feedback):</strong> na 2ª tentativa, o <code>gpt-4.1</code> deixou <code>m()</code> em <code>A.java</code>, mas colocou <code>@Override public int m() { return super.k(); }</code> de volta em <code>B.java</code> — na prática, desfez o <em>Pull Up Method</em> para fazer o teste passar:</p>
 <pre><code>--- code2/B.java
 +++ patch_gpt41_attempt2/B.java
 @@ -1,8 +1,12 @@
@@ -325,7 +357,7 @@
      }
  }</code></pre>
 
-        <p><strong>2) <code>p01_ce_7</code> (Move Method · Com feedback):</strong> o <code>gpt-4.1</code> renomeou o método duplicado em <code>B.java</code> para <code>mFromA</code> e recolocou um método <code>m(int a)</code> em <code>A.java</code> delegando para <code>B</code> (nossa regra estrutural marcou como reversão — um caso bom para discutir a fronteira entre delegação e reversão):</p>
+        <p><strong>2) <a href="casos.html#p01_ce_7"><code>p01_ce_7</code></a> (Move Method · Com feedback):</strong> o <code>gpt-4.1</code> renomeou o método duplicado em <code>B.java</code> para <code>mFromA</code> e recolocou um método <code>m(int a)</code> em <code>A.java</code> delegando para <code>B</code> (nossa regra estrutural marcou como reversão — um caso bom para discutir a fronteira entre delegação e reversão):</p>
 <pre><code>--- code2/p1/A.java
 +++ patch_gpt41_attempt1/p1/A.java
 @@ -2,4 +2,7 @@
@@ -418,7 +450,7 @@
       <ol>
         <li><strong>Calibração do ponto de corte (Detecção):</strong> o <code>Jev 1.13</code> separa muito bem bugs de casos válidos (0,960), mas abaixo do corte padrão <code>0,5</code>. Ao ampliar a amostra, vale separar uma fatia para calibrar esse corte.</li>
         <li><strong>Estabilidade sob edições cosméticas (Spoon):</strong> as viradas extremas do <code>GPT Decisions</code> sob código morto levantam uma boa pergunta de pesquisa sobre quão confiáveis são Modelos de Decisão diante de ruído em código-fonte.</li>
-        <li><strong>Critério de anti-reversão (Reparo):</strong> os casos <code>p07_bc_10</code> e <code>p01_ce_7</code> mostram fronteiras interessantes (delegação vs. reversão pura; valor fixo vs. preservação geral) — vale avaliar o uso do <em>RefactoringMiner</em> quando escalarmos.</li>
+        <li><strong>Critério de anti-reversão (Reparo):</strong> os casos <a href="casos.html#p07_bc_10"><code>p07_bc_10</code></a> e <a href="casos.html#p01_ce_7"><code>p01_ce_7</code></a> mostram fronteiras interessantes (delegação vs. reversão pura; valor fixo vs. preservação geral) — vale avaliar o uso do <em>RefactoringMiner</em> quando escalarmos.</li>
         <li><strong>Próximo passo de escala:</strong> alinhar se levamos esse fluxo completo (<code>javac → Modelo de Decisão → JUnit + Reparo verificado</code>) para os 226 casos defeituosos + 50 válidos do Artigo 3.</li>
       </ol>
     </section>

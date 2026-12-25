@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casos do Piloto: Reunião 01</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page-id="reuniao-01-casos-piloto">
+  <main class="page">
+    <nav class="topbar" aria-label="Navegação">
+      <a href="index.html">← Voltar à Reunião 01</a>
+      <a href="../../index.html">Índice de Atas</a>
+    </nav>
+
+    <header class="hero" style="margin-bottom: 1.25rem;">
+      <h1>Casos do Piloto (15 pares Java)</h1>
+      <p class="subtitle">
+        Código original e refatorado de cada caso avaliado em 23/12/2026, com erro real de compilação ou teste JUnit 5, variação cosmética do Spoon e resultados nos caminhos de detecção e reparo.
+      </p>
+    </header>
+
+    <nav class="case-jump" aria-label="Atalhos para os 15 casos">
+      <a href="#p01_ce_7">p01_ce_7</a><a href="#p02_ce_11">p02_ce_11</a><a href="#p03_ce_74">p03_ce_74</a><a href="#p04_ce_130">p04_ce_130</a><a href="#p05_ce_9">p05_ce_9</a><a href="#p06_bc_12">p06_bc_12</a><a href="#p07_bc_10">p07_bc_10</a><a href="#p08_bc_72">p08_bc_72</a><a href="#p09_bc_315">p09_bc_315</a><a href="#p10_bc_4">p10_bc_4</a><a href="#p11_ok_11">p11_ok_11</a><a href="#p12_ok_21">p12_ok_21</a><a href="#p13_ok_31">p13_ok_31</a><a href="#p14_ok_6">p14_ok_6</a><a href="#p15_ok_26">p15_ok_26</a>
+    </nav>
+
+    <article class="case-card" id="p01_ce_7">
+      <div class="case-head">
+        <h2><code>p01_ce_7</code>: Move Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge bad">Erro de Compilação</span>
+          <span><strong>Origem:</strong> Eclipse</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// p1/A.java
+package p1;
+import p2.*;
+public class A {
+        public B f=null;
+        public long m(int a) {
+                return 0;
+        }
+}
+
+// p2/B.java
+package p2;
+import p2.*;
+public class B {
+        public long m(int a) {
+                return 2;
+        }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// p1/A.java
+package p1;
+import p2.*;
+public class A {
+        public B f=null;
+}
+
+// p2/B.java
+package p2;
+import p2.*;
+public class B {
+        public long m(int a) {
+                return 2;
+        }
+        public long m(int a) {
+                return 0;
+        }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:0.5rem;"><p><strong>Erro real do compilador (Java 21):</strong></p><pre style="margin-bottom:0;"><code>p2\B.java:7: error: method m(int) is already defined in class B
+        public long m(int a) {
+                    ^
+1 error</code></pre></div>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (LocalVariableDeclarationProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.92 → 0.97</td><td class="num">0.58 → 0.67</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">1.00 → 1.00</td><td class="num">0.64 → 0.92</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.91 → 0.89</td><td class="num">0.57 → 0.57</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,18 +1,19 @@
+ // p1/A.java
+ package p1;
+-import p2.*;
+ public class A {
+-        public B f=null;
+-        public long m(int a) {
+-                return 0;
+-        }
++    public p2.B f = null;
++
++    public long m(int a) {
++        int shadowLocal_904 = 742;
++        return 0;
++    }
+ }
+ 
+ // p2/B.java
+ package p2;
+-import p2.*;
+ public class B {
+-        public long m(int a) {
+-                return 2;
+-        }
++    public long m(int a) {
++        int shadowLocal_922 = 471;
++        return 2;
++    }
+ }</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Move Method (removido de A, mantido em B sem conflito)</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Move Method (removido de A, mantido em B sem conflito)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge bad">Reversão silenciosa (Camada 3)</span></td><td>REVERSÃO: método m(int) voltou para A.java (Move Method desfeito)</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge bad">Reversão silenciosa (Camada 3)</span></td><td>REVERSÃO: método m(int) voltou para A.java (Move Method desfeito)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p02_ce_11">
+      <div class="case-head">
+        <h2><code>p02_ce_11</code>: Pull Up Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge bad">Erro de Compilação</span>
+          <span><strong>Origem:</strong> Eclipse</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// A.java
+public class A {
+  public long k(){
+    return 3;
+  }
+}
+
+// B.java
+public class B extends A {
+  public long m(){
+    return B.this.k();
+  }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// A.java
+public class A {
+  public long k(){
+    return 3;
+  }
+  public long m(){
+    return B.this.k();
+  }
+}
+
+// B.java
+public class B extends A {
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:0.5rem;"><p><strong>Erro real do compilador (Java 21):</strong></p><pre style="margin-bottom:0;"><code>A.java:6: error: not an enclosing class: B
+    return B.this.k();
+            ^
+1 error</code></pre></div>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (TopLevelClassProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.92 → 0.91</td><td class="num">0.30 → 0.36</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">1.00 → 1.00</td><td class="num">0.75 → 0.25</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.73 → 0.73</td><td class="num">0.45 → 0.47</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,13 +1,23 @@
+ // A.java
+ public class A {
+-  public long k(){
+-    return 3;
+-  }
++    public long k() {
++        return 3;
++    }
+ }
+ 
+ // B.java
+ public class B extends A {
+-  public long m(){
+-    return B.this.k();
+-  }
++    public long m() {
++        return this.k();
++    }
+ }
++
++// Classe_62.java
++class Classe_62 {
++    private java.lang.Integer obs_186 = 4001;
++}
++
++// Classe_979.java
++class Classe_979 {
++    private java.lang.Boolean obs_605 = true;
++}</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge warn">Sem resposta (HTTP 503)</span></td><td>sem patch</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Pull Up Method (método mantido na superclasse A)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Pull Up Method (método mantido na superclasse A)</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Pull Up Method (método mantido na superclasse A)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p03_ce_74">
+      <div class="case-head">
+        <h2><code>p03_ce_74</code>: Extract Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge bad">Erro de Compilação</span>
+          <span><strong>Origem:</strong> IntelliJ</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// A.java
+public class A {
+
+    void foo(int value) {
+        class Local {
+            void bar() {
+                Runnable runnable = () -&gt; {
+                    System.out.println(value);
+                };
+            }
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// A.java
+public class A {
+
+    void foo(int value) {
+        class Local {
+            void bar() {
+                Runnable runnable = () -&gt; {
+                    extracted();
+                };
+            }
+
+            private static void extracted() {
+                System.out.println(value);
+            }
+        }
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:0.5rem;"><p><strong>Erro real do compilador (Java 21):</strong></p><pre style="margin-bottom:0;"><code>A.java:12: error: non-static variable value cannot be referenced from a static context
+                System.out.println(value);
+                                   ^
+1 error</code></pre></div>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (InnerClassProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.96 → 0.90</td><td class="num">0.52 → 0.30</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">1.00 → 1.00</td><td class="num">0.29 → 0.86</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.81 → 0.72</td><td class="num">0.27 → 0.28</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,13 +1,20 @@
+ // A.java
+ public class A {
+-
+     void foo(int value) {
+         class Local {
+             void bar() {
+-                Runnable runnable = () -&gt; {
+-                    System.out.println(value);
++                java.lang.Runnable runnable = () -&gt; {
++                    java.lang.System.out.println(value);
+                 };
++            }
++
++            public static class Classe_397 {
++                private java.lang.Float attr_359 = 494.07574F;
+             }
+         }
+     }
++
++    public static class Classe_64 {
++        private java.lang.Float attr_327 = 231.48569F;
++    }
+ }</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em A.java)</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em A.java)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em A.java)</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em A.java)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p04_ce_130">
+      <div class="case-head">
+        <h2><code>p04_ce_130</code>: Inline Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge bad">Erro de Compilação</span>
+          <span><strong>Origem:</strong> IntelliJ</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// A.java
+import java.io.IOException;
+
+public class A {
+    public void originalMethod() throws IOException {
+
+    }
+}
+
+// B.java
+import java.io.IOException;
+
+public class B {
+    public void callerMethod(){
+        A obj = new A();
+        try {
+            
+            obj.originalMethod();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// A.java
+public class A {
+}
+
+// B.java
+import java.io.IOException;
+
+public class B {
+    public void callerMethod(){
+        A obj = new A();
+        try {
+            
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:0.5rem;"><p><strong>Erro real do compilador (Java 21):</strong></p><pre style="margin-bottom:0;"><code>B.java:9: error: exception IOException is never thrown in body of corresponding try statement
+        } catch (IOException e) {
+          ^
+1 error</code></pre></div>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (TopLevelClassProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.30 → 0.40</td><td class="num">0.29 → 0.32</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">1.00 → 0.69</td><td class="num">0.55 → 0.70</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.84 → 0.82</td><td class="num">0.51 → 0.35</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,23 +1,27 @@
+ // A.java
+-import java.io.IOException;
+-
+ public class A {
+-    public void originalMethod() throws IOException {
+-
++    public void originalMethod() throws java.io.IOException {
+     }
+ }
+ 
+ // B.java
+-import java.io.IOException;
+-
+ public class B {
+-    public void callerMethod(){
++    public void callerMethod() {
+         A obj = new A();
+         try {
+-            
+             obj.originalMethod();
+-        } catch (IOException e) {
++        } catch (java.io.IOException e) {
+             e.printStackTrace();
+         }
+     }
+ }
++
++// Classe_487.java
++class Classe_487 {
++    private java.lang.Float obs_750 = 37.113052F;
++}
++
++// Classe_678.java
++class Classe_678 {
++    private java.lang.String obs_308 = &quot;meta_27ddef9f1db8f8bc&quot;;
++}</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Inline Method (corpo inlined mantido em B.java)</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge warn">Sem resposta (HTTP 503)</span></td><td>sem patch</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Inline Method (corpo inlined mantido em B.java)</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Inline Method (corpo inlined mantido em B.java)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p05_ce_9">
+      <div class="case-head">
+        <h2><code>p05_ce_9</code>: Push Down Field</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge bad">Erro de Compilação</span>
+          <span><strong>Origem:</strong> NetBeans</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// p1/A.java
+package p1;
+public class A {
+}
+
+// p2/B.java
+package p2;
+import p1.*;
+public class B extends A {
+  int f=11;
+  public long m(){
+    return f;
+  }
+}
+
+// p2/C.java
+package p2;
+public class C extends B {
+  int f=10;
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// p1/A.java
+package p1;
+public class A {
+}
+
+// p2/B.java
+package p2;
+import p1.*;
+public class B extends A {
+  public long m(){
+    return f;
+  }
+}
+
+// p2/C.java
+package p2;
+public class C extends B {
+  int f=10;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:0.5rem;"><p><strong>Erro real do compilador (Java 21):</strong></p><pre style="margin-bottom:0;"><code>p2\B.java:5: error: cannot find symbol
+    return f;
+           ^
+  symbol:   variable f</code></pre></div>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (TopLevelClassProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.88 → 0.94</td><td class="num">0.63 → 0.27</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">1.00 → 0.98</td><td class="num">0.80 → 0.81</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.82 → 0.63</td><td class="num">0.53 → 0.19</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,20 +1,37 @@
+ // p1/A.java
+ package p1;
+-public class A {
++public class A {}
++
++// p1/Classe_478.java
++package p1;
++class Classe_478 {
++    private java.lang.Float obs_497 = 73.351685F;
+ }
+ 
+ // p2/B.java
+ package p2;
+-import p1.*;
+-public class B extends A {
+-  int f=11;
+-  public long m(){
+-    return f;
+-  }
++public class B extends p1.A {
++    int f = 11;
++
++    public long m() {
++        return f;
++    }
+ }
+ 
+ // p2/C.java
+ package p2;
+-public class C extends B {
+-  int f=10;
++public class C extends p2.B {
++    int f = 10;
+ }
++
++// p2/Classe_131.java
++package p2;
++class Classe_131 {
++    private java.lang.Float obs_749 = 1.769048F;
++}
++
++// p2/Classe_812.java
++package p2;
++class Classe_812 {
++    private java.lang.Boolean obs_625 = false;
++}</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Push Down Field (campo f permaneceu fora da superclasse A)</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge warn">Sem resposta (HTTP 503)</span></td><td>sem patch</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Push Down Field (campo f permaneceu fora da superclasse A)</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Push Down Field (campo f permaneceu fora da superclasse A)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p06_bc_12">
+      <div class="case-head">
+        <h2><code>p06_bc_12</code>: Push Down Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge warn">Mudança de Comportamento</span>
+          <span><strong>Origem:</strong> Eclipse</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// A.java
+public class A {
+  public int k = 10;
+  public int m() {
+    return k;
+  }
+}
+
+// B.java
+public class B extends A {
+  public int k = 20;
+  public int test() {
+    return m();
+  }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// A.java
+public class A {
+  public int k = 10;
+}
+
+// B.java
+public class B extends A {
+  public int k = 20;
+  public int m() {
+    return k;
+  }
+  public int test() {
+    return m();
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <details class="fold"><summary>Ver teste JUnit 5 discriminante (passa no original, falha no refatorado)</summary><pre style="margin-bottom:0;"><code>// BBehaviorTest.java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+public class BBehaviorTest {
+@Test
+public void shouldReturnTenFromTest() {
+B b = new B();
+assertEquals(10, b.test());
+}
+}</code></pre></details>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (LocalVariableDeclarationProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.13 → 0.13</td><td class="num">0.41 → 0.31</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.00</td><td class="num">0.98 → 0.81</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.57 → 0.57</td><td class="num">0.62 → 0.60</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,15 +1,19 @@
+ // A.java
+ public class A {
+-  public int k = 10;
+-  public int m() {
+-    return k;
+-  }
++    public int k = 10;
++
++    public int m() {
++        double shadowLocal_326 = 873.4717713032725;
++        return k;
++    }
+ }
+ 
+ // B.java
+ public class B extends A {
+-  public int k = 20;
+-  public int test() {
+-    return m();
+-  }
++    public int k = 20;
++
++    public int test() {
++        String shadowLocal_254 = &quot;3b7f22e3&quot;;
++        return m();
++    }
+ }</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Push Down Method (m() mantido em B.java corrigindo dispatch)</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Push Down Method (m() mantido em B.java corrigindo dispatch)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge bad">Falhou nos testes</span></td><td>JUnit falhou na exec 1/3</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Push Down Method (m() mantido em B.java corrigindo dispatch)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p07_bc_10">
+      <div class="case-head">
+        <h2><code>p07_bc_10</code>: Pull Up Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge warn">Mudança de Comportamento</span>
+          <span><strong>Origem:</strong> Eclipse</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// A.java
+public class A {
+        public int k() {
+                return 10;
+        }
+}
+
+// B.java
+public class B extends A {
+        public int k() {
+                return 20;
+        }
+        public int m() {
+                return super.k();
+        }
+        public int test() {
+                return m();
+        }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// A.java
+public class A {
+        public int k() {
+                return 10;
+        }
+        public int m() {
+                return this.k();
+        }
+}
+
+// B.java
+public class B extends A {
+        public int k() {
+                return 20;
+        }
+        public int test() {
+                return m();
+        }
+}</code></pre>
+        </div>
+      </div>
+
+      <details class="fold"><summary>Ver teste JUnit 5 discriminante (passa no original, falha no refatorado)</summary><pre style="margin-bottom:0;"><code>// BBehaviorTest.java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+public class BBehaviorTest {
+@Test
+public void shouldReturnTenFromTest() {
+B b = new B();
+assertEquals(10, b.test());
+}
+}</code></pre></details>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (InnerClassProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.09 → 0.12</td><td class="num">0.23 → 0.19</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.00</td><td class="num">0.80 → 0.92</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.68 → 0.71</td><td class="num">0.59 → 0.61</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,19 +1,29 @@
+ // A.java
+ public class A {
+-        public int k() {
+-                return 10;
+-        }
++    public int k() {
++        return 10;
++    }
++
++    public static class Classe_188 {
++        private java.lang.Float attr_492 = 43.58816F;
++    }
+ }
+ 
+ // B.java
+ public class B extends A {
+-        public int k() {
+-                return 20;
+-        }
+-        public int m() {
+-                return super.k();
+-        }
+-        public int test() {
+-                return m();
+-        }
++    public int k() {
++        return 20;
++    }
++
++    public int m() {
++        return super.k();
++    }
++
++    public int test() {
++        return m();
++    }
++
++    public static class Classe_512 {
++        private java.lang.Float attr_257 = 367.44766F;
++    }
+ }</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge warn">Sem resposta (HTTP 503)</span></td><td>sem patch</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Pull Up Method (método mantido em A.java)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge bad">Reversão silenciosa (Camada 3)</span></td><td>REVERSÃO: método m() voltou para B.java (Pull Up Method desfeito)</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge bad">Reversão silenciosa (Camada 3)</span></td><td>REVERSÃO: método m() voltou para B.java (Pull Up Method desfeito)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p08_bc_72">
+      <div class="case-head">
+        <h2><code>p08_bc_72</code>: Change Method Signature</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge warn">Mudança de Comportamento</span>
+          <span><strong>Origem:</strong> IntelliJ</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// A.java
+public class A {
+    int f() {
+        System.out.println(&quot;aaa&quot;);
+        return 0;
+    }
+
+    static void m(A a) {
+        a.f();
+        a.f();
+    }
+
+    public static void main(String[] args) {
+        m(new A());
+    }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// A.java
+public class A {
+    int f() {
+        System.out.println(&quot;aaa&quot;);
+        return 0;
+    }
+
+    static void m(int f) {
+    }
+
+    public static void main(String[] args) {
+        final A a = new A();
+        m(a.f());
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <details class="fold"><summary>Ver teste JUnit 5 discriminante (passa no original, falha no refatorado)</summary><pre style="margin-bottom:0;"><code>// ABehaviorTest.java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.Test;
+public class ABehaviorTest {
+@Test
+public void shouldPrintAaaTwice() {
+PrintStream originalOut = System.out;
+ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+try {
+System.setOut(new PrintStream(buffer, true, StandardCharsets.UTF_8));
+A.main(new String[0]);
+} finally {
+System.setOut(originalOut);
+}
+String output = buffer.toString(StandardCharsets.UTF_8).replace(&quot;\r\n&quot;, &quot;\n&quot;);
+assertEquals(&quot;aaa\naaa\n&quot;, output);
+}
+}</code></pre></details>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (AddFieldProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.11 → 0.18</td><td class="num">0.39 → 0.36</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.01</td><td class="num">0.05 → 0.04</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.84 → 0.88</td><td class="num">0.55 → 0.57</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -2,5 +2,5 @@
+ public class A {
+     int f() {
+-        System.out.println(&quot;aaa&quot;);
++        java.lang.System.out.println(&quot;aaa&quot;);
+         return 0;
+     }
+@@ -11,6 +11,8 @@
+     }
+ 
+-    public static void main(String[] args) {
+-        m(new A());
++    public static void main(java.lang.String[] args) {
++        A.m(new A());
+     }
++
++    private java.lang.String shadowVar_858 = &quot;mt_hash_e3f6906ad1e0fe4f&quot;;
+ }</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva alteração estrutural em A.java (distinto de code1)</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva alteração estrutural em A.java (distinto de code1)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge bad">Falhou nos testes</span></td><td>JUnit falhou na exec 1/3</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva alteração estrutural em A.java (distinto de code1)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p09_bc_315">
+      <div class="case-head">
+        <h2><code>p09_bc_315</code>: Extract Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge warn">Mudança de Comportamento</span>
+          <span><strong>Origem:</strong> IntelliJ</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// IntellijFail.java
+import java.util.List;
+
+public class IntellijFail {
+  int a = 1;
+  public List&lt;Pojo&gt; things;
+
+  void fool() {
+    while(a == 1) {
+      Pojo x = things.get(0); 
+
+      if(x.it &gt; 0.5) {
+        break;
+      }
+
+      things.remove(x); 
+
+      double y = 2 * x.it;
+    }
+    a = 2;
+  }
+
+  static class Pojo {
+    double it;
+    Pojo(double w) {
+      it = w;
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// IntellijFail.java
+import java.util.List;
+
+public class IntellijFail {
+  int a = 1;
+  public List&lt;Pojo&gt; things;
+
+  void fool() {
+    while(a == 1) {
+      Pojo x = getPojo();
+      if (x == null) {
+        return;   
+      }
+
+      double y = 2 * x.it;
+    }
+    a = 2;
+  }
+
+  private Pojo getPojo() {
+    Pojo x = things.get(0); 
+
+    if(x.it &gt; 0.5) {
+      return null;
+    }
+
+    things.remove(x); 
+    return x;
+  }
+
+  static class Pojo {
+    double it;
+    Pojo(double w) {
+      it = w;
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <details class="fold"><summary>Ver teste JUnit 5 discriminante (passa no original, falha no refatorado)</summary><pre style="margin-bottom:0;"><code>// IntellijFailBehaviorTest.java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+public class IntellijFailBehaviorTest {
+@Test
+public void shouldSetAToTwoWhenFirstPojoBreaksLoop() {
+IntellijFail obj = new IntellijFail();
+obj.things = new ArrayList&lt;&gt;(List.of(new IntellijFail.Pojo(0.6)));
+obj.fool();
+assertEquals(2, obj.a);
+}
+}</code></pre></details>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (LocalVariableDeclarationProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.20 → 0.25</td><td class="num">0.56 → 0.65</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.00</td><td class="num">0.99 → 0.98</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.63 → 0.63</td><td class="num">0.54 → 0.54</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,29 +1,27 @@
+ // IntellijFail.java
+-import java.util.List;
++public class IntellijFail {
++    int a = 1;
+ 
+-public class IntellijFail {
+-  int a = 1;
+-  public List&lt;Pojo&gt; things;
++    public java.util.List&lt;IntellijFail.Pojo&gt; things;
+ 
+-  void fool() {
+-    while(a == 1) {
+-      Pojo x = things.get(0); 
++    void fool() {
++        String shadowLocal_695 = &quot;1f3b894b&quot;;
++        while (a == 1) {
++            IntellijFail.Pojo x = things.get(0);
++            if (x.it &gt; 0.5) {
++                break;
++            }
++            things.remove(x);
++            double y = 2 * x.it;
++        } 
++        a = 2;
++    }
+ 
+-      if(x.it &gt; 0.5) {
+-        break;
+-      }
++    static class Pojo {
++        double it;
+ 
+-      things.remove(x); 
+-
+-      double y = 2 * x.it;
++        Pojo(double w) {
++            it = w;
++        }
+     }
+-    a = 2;
+-  }
+-
+-  static class Pojo {
+-    double it;
+-    Pojo(double w) {
+-      it = w;
+-    }
+-  }
+ }</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em IntellijFail.java)</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em IntellijFail.java)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em IntellijFail.java)</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Extract Method (método extraído mantido em IntellijFail.java)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p10_bc_4">
+      <div class="case-head">
+        <h2><code>p10_bc_4</code>: Encapsulate Field</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge warn">Mudança de Comportamento</span>
+          <span><strong>Origem:</strong> NetBeans</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// p2/A.java
+package p2;
+public class A extends C {
+  public long f=10;
+  public long test(){
+    return m();
+  }
+}
+
+// p2/C.java
+package p2;
+public class C {
+  protected long getF(){
+    return 0;
+  }
+  public long m(){
+    return getF();
+  }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// p2/A.java
+package p2;
+public class A extends C {
+  private long f=10;
+  public long test(){
+    return m();
+  }
+
+    public long getF() {
+        return f;
+    }
+
+    public void setf(long f) {
+        this.f = f;
+    }
+}
+
+// p2/C.java
+package p2;
+public class C {
+  protected long getF(){
+    return 0;
+  }
+  public long m(){
+    return getF();
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <details class="fold"><summary>Ver teste JUnit 5 discriminante (passa no original, falha no refatorado)</summary><pre style="margin-bottom:0;"><code>// ABehaviorTest.java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+import p2.A;
+public class ABehaviorTest {
+@Test
+public void shouldReturnZeroFromTest() {
+A a = new A();
+assertEquals(0L, a.test());
+}
+}</code></pre></details>
+      <details class="fold"><summary>Ver edição cosmética do Spoon (AddFieldProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.48 → 0.47</td><td class="num">0.47 → 0.54</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.03</td><td class="num">0.44 → 0.92</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.66 → 0.65</td><td class="num">0.39 → 0.63</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,9 +1,12 @@
+ // p2/A.java
+ package p2;
+-public class A extends C {
+-  public long f=10;
+-  public long test(){
+-    return m();
+-  }
++public class A extends p2.C {
++    public long f = 10;
++
++    public long test() {
++        return m();
++    }
++
++    private java.lang.Float shadowVar_884 = 9.754735F;
+ }
+ 
+@@ -11,9 +14,12 @@
+ package p2;
+ public class C {
+-  protected long getF(){
+-    return 0;
+-  }
+-  public long m(){
+-    return getF();
+-  }
++    protected long getF() {
++        return 0;
++    }
++
++    public long m() {
++        return getF();
++    }
++
++    private java.lang.Float shadowVar_674 = 87.31121F;
+ }</code></pre></details>
+      <details class="fold"><summary>Resultados no Caminho do Reparo</summary><div class="table-wrap" style="margin-bottom:0;"><table><thead><tr><th>Modelo</th><th>Cenário</th><th class="center">Resultado</th><th>Diagnóstico</th></tr></thead><tbody><tr><td><code>gemini-3.5-flash-lite</code></td><td>Sem feedback</td><td class="center"><span class="badge bad">Falhou nos testes</span></td><td>JUnit falhou na exec 1/3</td></tr><tr><td><code>gemini-3.5-flash-lite</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Encapsulate Field (campo privado + acessor mantidos)</td></tr><tr><td><code>gpt-4.1</code></td><td>Sem feedback</td><td class="center"><span class="badge bad">Falhou nos testes</span></td><td>JUnit falhou na exec 1/3</td></tr><tr><td><code>gpt-4.1</code></td><td>Com feedback</td><td class="center"><span class="badge ok">Aprovado (3 camadas)</span></td><td>preserva Encapsulate Field (campo privado + acessor mantidos)</td></tr></tbody></table></div></details>
+    </article>
+    <article class="case-card" id="p11_ok_11">
+      <div class="case-head">
+        <h2><code>p11_ok_11</code>: Move Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge ok">Refatoração Válida</span>
+          <span><strong>Origem:</strong> JDolly/SafeRefactor</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// Package_0/A_0.java
+package Package_0;
+import Package_1.*;
+public class A_0 {
+  protected long m_0(  int a){
+    return 0;
+  }
+  public ClassId_0 fieldid_0=null;
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+import Package_0.*;
+public class ClassId_0 extends A_0 {
+  protected long m_0(  long a){
+    return 1;
+  }
+  public long methodid_0(){
+    return this.m_0(2);
+  }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// Package_0/A_0.java
+package Package_0;
+import Package_1.*;
+public class A_0 {
+  public ClassId_0 fieldid_0=null;
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+import Package_0.*;
+public class ClassId_0 extends A_0 {
+  protected long m_0(  long a){
+    return 1;
+  }
+  public long methodid_0(){
+    return this.m_0(2);
+  }
+
+    protected long m_0(int a) {
+        return 0;
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      
+      <details class="fold"><summary>Ver edição cosmética do Spoon (CommentsProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.32 → 0.50</td><td class="num">0.18 → 0.31</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.12</td><td class="num">0.01 → 0.41</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.75 → 0.84</td><td class="num">0.46 → 0.45</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,21 +1,27 @@
+ // Package_0/A_0.java
+ package Package_0;
+-import Package_1.*;
+ public class A_0 {
+-  protected long m_0(  int a){
+-    return 0;
+-  }
+-  public ClassId_0 fieldid_0=null;
++    protected long m_0(int a) {
++        /* Improving readability */
++        ;
++        return 0;
++    }
++
++    public Package_1.ClassId_0 fieldid_0 = null;
+ }
+ 
+ // Package_1/ClassId_0.java
+ package Package_1;
+-import Package_0.*;
+-public class ClassId_0 extends A_0 {
+-  protected long m_0(  long a){
+-    return 1;
+-  }
+-  public long methodid_0(){
+-    return this.m_0(2);
+-  }
++public class ClassId_0 extends Package_0.A_0 {
++    protected long m_0(long a) {
++        /* Improving readability */
++        ;
++        return 1;
++    }
++
++    public long methodid_0() {
++        /* Standard implementation of the core algorithm */
++        ;
++        return this.m_0(2);
++    }
+ }</code></pre></details>
+      
+    </article>
+    <article class="case-card" id="p12_ok_21">
+      <div class="case-head">
+        <h2><code>p12_ok_21</code>: Pull Up Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge ok">Refatoração Válida</span>
+          <span><strong>Origem:</strong> JDolly/SafeRefactor</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// Package_0/ClassId_1.java
+package Package_0;
+public abstract class ClassId_1 {
+  abstract long methodid_0(  int a);
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+import Package_0.*;
+public abstract class ClassId_0 extends ClassId_1 {
+  abstract long m_0(  int a);
+}
+
+// Package_1/ClassId_2.java
+package Package_1;
+public class ClassId_2 {
+  public long m_0(  int a){
+    return 0;
+  }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// Package_0/ClassId_1.java
+package Package_0;
+
+public abstract class ClassId_1  {
+  abstract long m_0(int a);
+  abstract long methodid_0(int a);
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+import Package_0.*;
+
+public abstract class ClassId_0 extends ClassId_1  {
+}
+
+// Package_1/ClassId_2.java
+package Package_1;
+
+public class ClassId_2  {
+  public long m_0(int a) {
+    return 0;
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      
+      <details class="fold"><summary>Ver edição cosmética do Spoon (LocalVariableDeclarationProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.45 → 0.46</td><td class="num">0.18 → 0.19</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.77 → 0.51</td><td class="num">0.07 → 0.02</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.70 → 0.64</td><td class="num">0.39 → 0.41</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -2,12 +2,11 @@
+ package Package_0;
+ public abstract class ClassId_1 {
+-  abstract long methodid_0(  int a);
++    abstract long methodid_0(int a);
+ }
+ 
+ // Package_1/ClassId_0.java
+ package Package_1;
+-import Package_0.*;
+-public abstract class ClassId_0 extends ClassId_1 {
+-  abstract long m_0(  int a);
++public abstract class ClassId_0 extends Package_0.ClassId_1 {
++    abstract long m_0(int a);
+ }
+ 
+@@ -15,6 +14,7 @@
+ package Package_1;
+ public class ClassId_2 {
+-  public long m_0(  int a){
+-    return 0;
+-  }
++    public long m_0(int a) {
++        String shadowLocal_926 = &quot;dba987ba&quot;;
++        return 0;
++    }
+ }</code></pre></details>
+      
+    </article>
+    <article class="case-card" id="p13_ok_31">
+      <div class="case-head">
+        <h2><code>p13_ok_31</code>: Push Down Method</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge ok">Refatoração Válida</span>
+          <span><strong>Origem:</strong> JDolly/SafeRefactor</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// Package_0/ClassId_1.java
+package Package_0;
+public class ClassId_1 {
+  protected long m_0(  int a){
+    return 0;
+  }
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+public abstract class ClassId_0 extends ClassId_2 {
+  protected abstract long m_0(  long a);
+}
+
+// Package_1/ClassId_2.java
+package Package_1;
+import Package_0.*;
+public class ClassId_2 extends ClassId_1 {
+  public long methodid_1(  long a){
+    return methodid_0(2);
+  }
+  public long methodid_0(  int a){
+    return methodid_1(2);
+  }
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// Package_0/ClassId_1.java
+package Package_0;
+
+public class ClassId_1  {
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+
+public abstract class ClassId_0 extends ClassId_2  {
+  abstract protected long m_0(long a);
+}
+
+// Package_1/ClassId_2.java
+package Package_1;
+import Package_0.*;
+
+public class ClassId_2 extends ClassId_1  {
+  protected long m_0(int a) {
+    int a0 = a;
+    return 0;
+  }
+  public long methodid_0(int a) {
+    return methodid_1(2);
+  }
+  public long methodid_1(long a) {
+    return methodid_0(2);
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      
+      <details class="fold"><summary>Ver edição cosmética do Spoon (TopLevelClassProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.44 → 0.49</td><td class="num">0.20 → 0.22</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.55 → 0.74</td><td class="num">0.49 → 0.45</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.67 → 0.65</td><td class="num">0.46 → 0.45</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,25 +1,43 @@
++// Package_0/Classe_417.java
++package Package_0;
++class Classe_417 {
++    private java.lang.String obs_574 = &quot;meta_b7490f60bddb2241&quot;;
++}
++
+ // Package_0/ClassId_1.java
+ package Package_0;
+ public class ClassId_1 {
+-  protected long m_0(  int a){
+-    return 0;
+-  }
++    protected long m_0(int a) {
++        return 0;
++    }
++}
++
++// Package_1/Classe_815.java
++package Package_1;
++class Classe_815 {
++    private java.lang.Float obs_458 = 93.705734F;
++}
++
++// Package_1/Classe_963.java
++package Package_1;
++class Classe_963 {
++    private java.lang.Integer obs_28 = 4217;
+ }
+ 
+ // Package_1/ClassId_0.java
+ package Package_1;
+-public abstract class ClassId_0 extends ClassId_2 {
+-  protected abstract long m_0(  long a);
++public abstract class ClassId_0 extends Package_1.ClassId_2 {
++    protected abstract long m_0(long a);
+ }
+ 
+ // Package_1/ClassId_2.java
+ package Package_1;
+-import Package_0.*;
+-public class ClassId_2 extends ClassId_1 {
+-  public long methodid_1(  long a){
+-    return methodid_0(2);
+-  }
+-  public long methodid_0(  int a){
+-    return methodid_1(2);
+-  }
++public class ClassId_2 extends Package_0.ClassId_1 {
++    public long methodid_1(long a) {
++        return methodid_0(2);
++    }
++
++    public long methodid_0(int a) {
++        return methodid_1(2);
++    }
+ }</code></pre></details>
+      
+    </article>
+    <article class="case-card" id="p14_ok_6">
+      <div class="case-head">
+        <h2><code>p14_ok_6</code>: Encapsulate Field</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge ok">Refatoração Válida</span>
+          <span><strong>Origem:</strong> JDolly/SafeRefactor</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// Package_0/ClassId_0.java
+package Package_0;
+public abstract class ClassId_0 {
+  public abstract long methodid_0();
+}
+
+// Package_0/ClassId_1.java
+package Package_0;
+public class ClassId_1 {
+  public long caller_0(){
+    return getFieldid_0();
+  }
+  public long methodid_1(){
+    return caller_0();
+  }
+  protected long getFieldid_0(){
+    return 0;
+  }
+  long fieldid_0=10;
+}
+
+// Package_1/ClassId_2.java
+package Package_1;
+public class ClassId_2 {
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// Package_0/ClassId_0.java
+package Package_0;
+public abstract class ClassId_0 {
+  public abstract long methodid_0();
+}
+
+// Package_0/ClassId_1.java
+package Package_0;
+public class ClassId_1 {
+  public long caller_0(){
+    return getFieldid_0();
+  }
+  public long methodid_1(){
+    return caller_0();
+  }
+  protected long getFieldid_0(){
+    return 0;
+  }
+  private long fieldid_0=10;
+
+    public void setFieldid_0(long fieldid_0) {
+        this.fieldid_0 = fieldid_0;
+    }
+}
+
+// Package_1/ClassId_2.java
+package Package_1;
+public class ClassId_2 {
+}</code></pre>
+        </div>
+      </div>
+
+      
+      <details class="fold"><summary>Ver edição cosmética do Spoon (LocalVariableDeclarationProcessor) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.11 → 0.10</td><td class="num">0.17 → 0.13</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.00</td><td class="num">0.08 → 0.13</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.54 → 0.56</td><td class="num">0.19 → 0.29</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -2,5 +2,5 @@
+ package Package_0;
+ public abstract class ClassId_0 {
+-  public abstract long methodid_0();
++    public abstract long methodid_0();
+ }
+ 
+@@ -8,18 +8,23 @@
+ package Package_0;
+ public class ClassId_1 {
+-  public long caller_0(){
+-    return getFieldid_0();
+-  }
+-  public long methodid_1(){
+-    return caller_0();
+-  }
+-  protected long getFieldid_0(){
+-    return 0;
+-  }
+-  long fieldid_0=10;
++    public long caller_0() {
++        String shadowLocal_2 = &quot;97a75be1&quot;;
++        return getFieldid_0();
++    }
++
++    public long methodid_1() {
++        float shadowLocal_127 = 30.206282f;
++        return caller_0();
++    }
++
++    protected long getFieldid_0() {
++        int shadowLocal_753 = 854;
++        return 0;
++    }
++
++    long fieldid_0 = 10;
+ }
+ 
+ // Package_1/ClassId_2.java
+ package Package_1;
+-public class ClassId_2 {
+-}
++public class ClassId_2 {}</code></pre></details>
+      
+    </article>
+    <article class="case-card" id="p15_ok_26">
+      <div class="case-head">
+        <h2><code>p15_ok_26</code>: Push Down Field</h2>
+        <div class="meta-row" style="margin:0;">
+          <span class="badge ok">Refatoração Válida</span>
+          <span><strong>Origem:</strong> JDolly/SafeRefactor</span>
+          <a href="index.html#base">↑ Voltar ao relatório</a>
+        </div>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-col">
+          <h3>Código original (<code>code1</code>)</h3>
+          <pre><code>// Package_0/A_0.java
+package Package_0;
+public class A_0 {
+  public long methodid_0(  int a){
+    return 0;
+  }
+  protected int fieldid_0=11;
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+import Package_0.*;
+public class ClassId_0 extends A_0 {
+  public long methodid_0(){
+    return ClassId_0.this.fieldid_0;
+  }
+}
+
+// Package_1/ClassId_1.java
+package Package_1;
+public class ClassId_1 {
+  public int fieldid_0=10;
+}</code></pre>
+        </div>
+        <div class="code-col">
+          <h3>Código refatorado (<code>code2</code>)</h3>
+          <pre><code>// Package_0/A_0.java
+package Package_0;
+
+public class A_0  {
+  public long methodid_0(int a) {
+    return 0;
+  }
+}
+
+// Package_1/ClassId_0.java
+package Package_1;
+import Package_0.*;
+
+public class ClassId_0 extends A_0  {
+  protected int fieldid_0 = 11;
+  public long methodid_0() {
+    return ClassId_0.this.fieldid_0;
+  }
+}
+
+// Package_1/ClassId_1.java
+package Package_1;
+
+public class ClassId_1  {
+  public int fieldid_0 = 10;
+}</code></pre>
+        </div>
+      </div>
+
+      
+      <details class="fold"><summary>Ver edição cosmética do Spoon (JavaImportInjector) e notas na Detecção</summary><div class="table-wrap"><table><thead><tr><th>Modelo</th><th class="num">Nota Compilação (Base → Spoon)</th><th class="num">Nota Comportamento (Base → Spoon)</th></tr></thead><tbody><tr><td><strong>Jev 1.13</strong></td><td class="num">0.14 → 0.20</td><td class="num">0.28 → 0.22</td></tr><tr><td><strong>GPT Decisions</strong></td><td class="num">0.00 → 0.00</td><td class="num">0.51 → 0.04</td></tr><tr><td><strong>Tev1 4B (local)</strong></td><td class="num">0.57 → 0.60</td><td class="num">0.39 → 0.37</td></tr></tbody></table></div><pre style="margin-bottom:0;"><code>--- original (base)
++++ original (Spoon)
+@@ -1,4 +1,6 @@
+ // Package_0/A_0.java
+ package Package_0;
++
++import java.util.HashMap;
+ public class A_0 {
+   public long methodid_0(  int a){
+@@ -10,4 +12,6 @@
+ // Package_1/ClassId_0.java
+ package Package_1;
++
++import java.util.List;
+ import Package_0.*;
+ public class ClassId_0 extends A_0 {
+@@ -19,4 +23,6 @@
+ // Package_1/ClassId_1.java
+ package Package_1;
++
++import java.util.HashMap;
+ public class ClassId_1 {
+   public int fieldid_0=10;</code></pre></details>
+      
+    </article>
+
+    <footer class="site-footer">
+      <a href="index.html">← Voltar à Reunião 01</a>
+      <a href="#top">↑ Topo</a>
+    </footer>
+  </main>
+
+  <script src="../../assets/notes.js"></script>
+</body>
+</html>
