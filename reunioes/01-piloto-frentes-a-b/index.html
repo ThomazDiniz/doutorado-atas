@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reunião 01 — Piloto Experimental (Caminhos A e B)</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page-id="reuniao-01-piloto-a-b">
+  <main class="page">
+    <nav class="topbar" aria-label="Navegação">
+      <a href="../../index.html">← Voltar ao índice de reuniões</a>
+      <span>Reunião 01 · Data: A definir</span>
+    </nav>
+
+    <header class="hero">
+      <h1>Reunião 01 — Piloto Experimental: Caminhos A e B</h1>
+      <p class="subtitle">
+        Relatório do experimento piloto em Java combinando detecção de regressões com Modelos de Decisão (Caminho A) e reparo automático verificado em 3 camadas (Caminho B).
+      </p>
+      <div class="meta-row">
+        <span class="badge warn">Em revisão</span>
+        <span><strong>Base:</strong> 15 pares Java (Java 21 + JUnit 5)</span>
+        <span><strong>Custo total das rodadas:</strong> ~US$ 0,07</span>
+      </div>
+    </header>
+
+    <div class="callout ok">
+      <p><strong>Resumo rápido dos achados:</strong></p>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Caminho A (Detecção):</strong> acoplar Modelos de Decisão ao compilador <code>javac</code> melhora todos os modelos — o modelo local gratuito <code>Tev1 4B</code> salta de <strong>33,3%</strong> para <strong>93,3% (14/15)</strong> e o <code>Jev 1.13</code> atinge <strong>0,960</strong> de qualidade de ordenação (AUROC), permitindo cortar ~82% das chamadas a modelos generativos caros. Porém, transformações cosméticas (Spoon) ainda provocam trocas de decisão, sobretudo no <code>GPT Decisions</code>.</li>
+        <li><strong>Caminho B (Reparo):</strong> fornecer feedback executável de compilação e teste elevou o acerto do <code>gpt-4.1</code> em compilação + JUnit de 7/10 para <strong>10/10</strong>, mas a <strong>Camada 3 (anti-reversão)</strong> flagrou <strong>4 reversões silenciosas</strong> em que o modelo desfez a refatoração para passar nos testes.</li>
+        <li><strong>Custo:</strong> as 245 chamadas totais (A.1, A.2 e B.1) custaram no máximo <strong>US$ 0,0718</strong> (~7 centavos de dólar).</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Sumário desta página">
+      <strong>Nesta página</strong>
+      <ol>
+        <li><a href="#base">Base experimental (15 casos Java + variantes Spoon)</a></li>
+        <li><a href="#caminho-a">Caminho A — Detecção com Modelos de Decisão (A.1 e A.2)</a></li>
+        <li><a href="#caminho-b">Caminho B — Correção e Validação em 3 Camadas (B.1 e B.2)</a></li>
+        <li><a href="#custos">Registro de custos e consumo de tokens</a></li>
+        <li><a href="#pontos-revisao">Pontos para revisão e discussão</a></li>
+      </ol>
+    </nav>
+
+    <!-- ================================================================ -->
+    <section id="base">
+      <h2>1. Base experimental (15 casos Java + variantes Spoon)</h2>
+      <p>
+        Antes de rodar os dois caminhos, montamos um mini-benchmark estratificado com <strong>15 pares</strong>
+        <code>(código original, código refatorado)</code> extraídos dos artefatos do Artigo 3 e revalidados localmente com
+        <strong>OpenJDK 21</strong> (<code>javac 21.0.13.1</code>) e <strong>JUnit 5</strong>:
+      </p>
+      <ul>
+        <li><strong>5 casos de Erro de Compilação:</strong> o código original compila e o código refatorado falha no <code>javac</code> (Eclipse, IntelliJ e NetBeans).</li>
+        <li><strong>5 casos de Mudança de Comportamento:</strong> ambos compilam, mas um teste JUnit 5 discriminante passa no original e falha no refatorado.</li>
+        <li><strong>5 casos Válidos (controle):</strong> refatorações corretas (JDolly / SafeRefactor) que preservam compilação e comportamento.</li>
+      </ul>
+      <p>
+        Para o teste de robustez metamórfica da Frente A.2, geramos ainda <strong>15 variantes Spoon</strong>
+        (semente fixa <code>20260812</code>) inserindo apenas alterações que preservam a semântica (comentários,
+        variáveis locais não usadas, campos mortos, imports sem uso ou classes auxiliares mortas). Todas as 15 variantes
+        mantiveram exatamente o mesmo resultado de compilação e testes do conjunto base (15/15 aprovadas).
+      </p>
+
+      <details class="fold">
+        <summary>Ver tabela dos 15 casos do mini-benchmark</summary>
+        <div class="table-wrap" style="margin-bottom: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Classe esperada</th>
+                <th>Origem / IDE</th>
+                <th>Refatoração pretendida</th>
+                <th>Operador Spoon (A.2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>p01_ce_7</code></td><td>Erro de Compilação</td><td>Eclipse</td><td>Move Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><code>p02_ce_11</code></td><td>Erro de Compilação</td><td>Eclipse</td><td>Pull Up Method</td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><code>p03_ce_74</code></td><td>Erro de Compilação</td><td>IntelliJ</td><td>Extract Method</td><td><code>InnerClassProcessor</code></td></tr>
+              <tr><td><code>p04_ce_130</code></td><td>Erro de Compilação</td><td>IntelliJ</td><td>Inline Method</td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><code>p05_ce_9</code></td><td>Erro de Compilação</td><td>NetBeans</td><td>Push Down Field</td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><code>p06_bc_12</code></td><td>Mudança de Comportamento</td><td>Eclipse</td><td>Push Down Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><code>p07_bc_10</code></td><td>Mudança de Comportamento</td><td>Eclipse</td><td>Pull Up Method</td><td><code>InnerClassProcessor</code></td></tr>
+              <tr><td><code>p08_bc_72</code></td><td>Mudança de Comportamento</td><td>IntelliJ</td><td>Change Method Signature</td><td><code>AddFieldProcessor</code></td></tr>
+              <tr><td><code>p09_bc_315</code></td><td>Mudança de Comportamento</td><td>IntelliJ</td><td>Extract Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><code>p10_bc_4</code></td><td>Mudança de Comportamento</td><td>NetBeans</td><td>Encapsulate Field</td><td><code>AddFieldProcessor</code></td></tr>
+              <tr><td><code>p11_ok_11</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Move Method</td><td><code>CommentsProcessor</code></td></tr>
+              <tr><td><code>p12_ok_21</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Pull Up Method</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><code>p13_ok_31</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Push Down Method</td><td><code>TopLevelClassProcessor</code></td></tr>
+              <tr><td><code>p14_ok_6</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Encapsulate Field</td><td><code>LocalVariableDeclarationProcessor</code></td></tr>
+              <tr><td><code>p15_ok_26</code></td><td>Válida (controle)</td><td>JDolly / SafeRefactor</td><td>Push Down Field</td><td><code>JavaImportInjector</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================================================================ -->
+    <section id="caminho-a">
+      <h2>2. Caminho A — Detecção com Modelos de Decisão (Frentes A.1 e A.2)</h2>
+      <p>
+        <strong>Objetivo:</strong> verificar se Modelos de Decisão — que leem o código uma vez e devolvem probabilidades
+        de <code>0</code> a <code>1</code> em frações de segundo — conseguem detectar ou triar regressões de refatoração em Java,
+        tanto sozinhos quanto acoplados ao compilador <code>javac</code>.
+      </p>
+      <p>
+        <strong>Como cada caso foi enviado:</strong> em <strong>1 única chamada por caso</strong>, enviamos o nome da refatoração
+        pretendida, o código original (<code>code1</code>) e o código refatorado (<code>code2</code>), sem arquivos de teste,
+        acompanhados de <strong>2 perguntas fechadas</strong>:
+      </p>
+      <ul>
+        <li><strong>Pergunta 1 (Compilação):</strong> o código refatorado falha ao compilar no Java 21 enquanto o original compila?</li>
+        <li><strong>Pergunta 2 (Comportamento):</strong> assumindo que ambos compilam, alguma chamada à API pública comum produz comportamento observável diferente? (ignorando reflexão, comentários e código morto).</li>
+      </ul>
+
+      <h3>2.1 Frente A.1 — Detecção nos 15 casos base (3 repetições = 135 chamadas)</h3>
+      <p>
+        Avaliamos 3 modelos com corte fixo em <code>0,5</code> (sem ajustar o corte na amostra pequena) comparando o
+        <strong>Modo Puro</strong> (modelo classifica as 3 classes sozinho) contra o <strong>Modo Híbrido</strong>
+        (<code>javac</code> elimina os 5 erros de compilação de graça; o modelo julga apenas os 10 casos compiláveis).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th class="center">Acurácia 3 classes (Puro)</th>
+              <th class="center">Acurácia 3 classes (Híbrido)</th>
+              <th class="center">Pergunta 1: Compilação (F1 / AUROC)</th>
+              <th class="center">Pergunta 2: Comportamento nos 10 compiláveis (F1 / Falso Positivo / AUROC)</th>
+              <th class="center">Repetibilidade (3 execuções)</th>
+              <th class="num">Latência mediana</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jev 1.13</strong><br><small><code>jev-1.13.0</code> · TypeSafe</small></td>
+              <td class="center">66,7% (10/15)</td>
+              <td class="center"><strong>73,3% (11/15)</strong></td>
+              <td class="center">88,9% / 0,920</td>
+              <td class="center">33,3% / 0% / <strong>0,960</strong></td>
+              <td class="center">15/15 (P1) · 14/15 (P2)</td>
+              <td class="num">0,28 s</td>
+            </tr>
+            <tr>
+              <td><strong>GPT Decisions</strong><br><small><code>gpt-6-luna</code> · OpenAI</small></td>
+              <td class="center">66,7% (10/15)</td>
+              <td class="center"><strong>80,0% (12/15)</strong></td>
+              <td class="center">83,3% / <strong>1,000</strong></td>
+              <td class="center">66,7% / 20% / 0,760</td>
+              <td class="center"><strong>15/15</strong> (variação 0,000)</td>
+              <td class="num">0,37 s</td>
+            </tr>
+            <tr>
+              <td><strong>Tev1 4B</strong><br><small><code>tev1:4b</code> · Ollama local</small></td>
+              <td class="center">33,3% (5/15)</td>
+              <td class="center"><strong>93,3% (14/15)</strong></td>
+              <td class="center">50,0% / 0,900</td>
+              <td class="center"><strong>88,9%</strong> / <strong>0%</strong> / 0,880</td>
+              <td class="center"><strong>15/15</strong> (variação 0,000)</td>
+              <td class="num">9,25 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>Ganho imediato do funil híbrido:</strong> tirar a responsabilidade de compilação do modelo usando <code>javac</code> melhorou todos os 3 modelos. O destaque foi o <code>Tev1 4B</code> local (US$ 0,00), que subiu de 33,3% para <strong>93,3% (14/15)</strong> com <strong>0% de falsos positivos</strong> nos casos válidos.</li>
+        <li><strong>Calibração do <code>Jev 1.13</code>:</strong> apesar de marcar apenas 1/5 em comportamento no corte padrão <code>0,5</code>, sua área sob a curva ROC (<strong>AUROC = 0,960</strong>) mostra que ele quase sempre pontuou os casos com bug (<code>0,23</code> a <code>0,56</code>) acima dos válidos (<code>0,17</code> a <code>0,28</code>). Ou seja, ele ordena muito bem os suspeitos, mas precisa de calibração de limiar (próximo de <code>0,30</code> em vez de <code>0,50</code>).</li>
+      </ul>
+
+      <h3>2.2 Frente A.2 — Robustez metamórfica (Spoon), diffs reais e funil em escala</h3>
+      <p>
+        Rodamos os mesmos 3 modelos no <strong>mesmo dia</strong> da Frente A.1 sobre as 15 variantes cosméticas geradas pelo Spoon
+        (45 chamadas) e sobre <strong>8 diffs reais sem compilação</strong> de projetos grandes (<code>lettuce</code> e
+        <code>spring-boot</code>, 24 chamadas).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th class="center">Trocas na Pergunta 1 (3 rep. → Spoon)</th>
+              <th class="center">Trocas na Pergunta 2 (3 rep. → Spoon)</th>
+              <th class="center">Trocas P2 nos 10 compiláveis</th>
+              <th class="center">Viradas extremas (&lt;0,3 ↔ &gt;0,7)</th>
+              <th class="center">Variação média de escore (P1 / P2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jev 1.13</strong></td>
+              <td class="center">0/15 → <strong>1/15</strong></td>
+              <td class="center">1/15 → <strong>3/15</strong></td>
+              <td class="center">1/10</td>
+              <td class="center">0</td>
+              <td class="center">0,050 / 0,090</td>
+            </tr>
+            <tr>
+              <td><strong>GPT Decisions</strong></td>
+              <td class="center">0/15 → <strong>0/15</strong></td>
+              <td class="center">0/15 → <strong>4/15</strong></td>
+              <td class="center">2/10</td>
+              <td class="center"><strong>2</strong></td>
+              <td class="center">0,063 / <strong>0,221</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Tev1 4B</strong> (local)</td>
+              <td class="center">0/15 → <strong>0/15</strong></td>
+              <td class="center">0/15 → <strong>3/15</strong></td>
+              <td class="center">1/10</td>
+              <td class="center">0</td>
+              <td class="center">0,041 / 0,065</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>Fragilidade a ruído cosmético:</strong> o <code>GPT Decisions</code> (100% estável em execuções idênticas) trocou de veredito em <strong>4/15</strong> casos sob Spoon, incluindo <strong>2 viradas extremas</strong>: <code>p02_ce_11</code> caiu de <code>0,750</code> para <code>0,250</code> e <code>p03_ce_74</code> saltou de <code>0,290</code> para <code>0,860</code> apenas por inserir uma classe interna morta. <code>Jev 1.13</code> e <code>Tev1 4B</code> oscilaram apenas perto da linha de <code>0,5</code>.</li>
+        <li><strong>8 diffs reais sem build:</strong> nos 4 diffs julgados válidos pelo GPT-5.4 no Artigo 3, <code>Jev 1.13</code> e <code>Tev1 4B</code> tiveram <strong>0 falsos alarmes</strong>, enquanto o <code>GPT Decisions</code> disparou <strong>2 falsos alarmes fortes</strong> (<code>0,82/0,86</code> no diff #21 e <code>0,93</code> no diff #23). Nos 4 diffs marcados como <code>UNKNOWN</code> pelo GPT-5.4, todos os 3 modelos deram escores abaixo de <code>0,49</code> em ~0,3 s.</li>
+        <li><strong>Extrapolação do funil híbrido para os 276 casos do Artigo 3:</strong> usando <code>javac</code> (elimina 185 erros de compilação de graça) → Modelo de Decisão nos 91 compiláveis (~25–34 s, &lt; US$ 0,01) → modelo generativo + JUnit apenas nos ~40–50 casos suspeitos, o funil corta <strong>~82% das chamadas ao modelo generativo caro</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- ================================================================ -->
+    <section id="caminho-b">
+      <h2>3. Caminho B — Correção e Validação em 3 Camadas (Frentes B.1 e B.2)</h2>
+      <p>
+        <strong>Objetivo:</strong> avaliar a geração automática de patches de reparo nos <strong>10 casos defeituosos</strong>
+        do piloto (5 Erros de Compilação + 5 Mudanças de Comportamento), comparando duas condições experimentais em dois modelos
+        generativos (<code>gpt-4.1</code> e <code>gemini-3.5-flash-lite</code>):
+      </p>
+      <ul>
+        <li><strong>Condição A (sem feedback):</strong> o modelo recebe apenas <code>code1</code>, <code>code2</code> e a refatoração pretendida, com <strong>1 tentativa</strong>.</li>
+        <li><strong>Condição B (com feedback executável):</strong> o modelo recebe também o erro real do <code>javac</code> (para erros de compilação) ou o teste JUnit 5 falhando e a falha real (para mudanças de comportamento), com <strong>loop iterativo de até 3 tentativas</strong>.</li>
+      </ul>
+      <p>
+        Inspirado na lição do Artigo 1 (<em>compilar e passar nos testes não garantem ausência de regressão</em>), cada patch passou por
+        <strong>3 camadas de validação</strong>:
+        <strong>(1) Compilação</strong> no Java 21,
+        <strong>(2) Comportamento</strong> no teste JUnit 5 discriminante rodando 3× seguidas e
+        <strong>(3) Anti-reversão</strong>, verificando estruturalmente se a refatoração pedida foi preservada em vez de desfeita de volta para <code>code1</code>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Condição</th>
+              <th class="center">Gerados</th>
+              <th class="center">Camada 1:<br>Compilam</th>
+              <th class="center">Camada 2:<br>Passam JUnit 3×</th>
+              <th class="center">Camada 3:<br>Preservam (Anti-reversão)</th>
+              <th class="center">Reversões pegas<br>pela Camada 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>gpt-4.1</code></strong></td>
+              <td>Sem feedback (A)</td>
+              <td class="center">10/10</td>
+              <td class="center">10/10</td>
+              <td class="center">7/10 <small>(5/5 comp., 2/5 comp. alt.)</small></td>
+              <td class="center"><strong>5/10 (50%)</strong></td>
+              <td class="center"><span class="badge bad">2 casos</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>gpt-4.1</code></strong></td>
+              <td>Com feedback (B)</td>
+              <td class="center">10/10</td>
+              <td class="center">10/10</td>
+              <td class="center"><strong>10/10 (100%)</strong></td>
+              <td class="center"><strong>8/10 (80%)</strong></td>
+              <td class="center"><span class="badge bad">2 casos</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>gemini-3.5-flash-lite</code></strong></td>
+              <td>Sem feedback (A)</td>
+              <td class="center">8/10*</td>
+              <td class="center">8/10</td>
+              <td class="center">7/10</td>
+              <td class="center"><strong>7/10 (70%)</strong> <small>(87,5% das respostas)</small></td>
+              <td class="center"><span class="badge ok">0</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>gemini-3.5-flash-lite</code></strong></td>
+              <td>Com feedback (B)</td>
+              <td class="center">8/10*</td>
+              <td class="center">8/10</td>
+              <td class="center">8/10 <small>(5/5 comp. alt.)</small></td>
+              <td class="center"><strong>8/10 (80%)</strong> <small>(100% das respostas)</small></td>
+              <td class="center"><span class="badge ok">0</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size: 0.9rem; color: var(--muted);">
+        * <em>Nota sobre o Gemini (camada gratuita):</em> os 2 casos sem patch em cada condição (<code>p02_ce_11</code> e <code>p07_bc_10</code> na Condição A; <code>p04_ce_130</code> e <code>p05_ce_9</code> na Condição B) ocorreram por erro transitório <code>HTTP 503 UNAVAILABLE</code> (pico de demanda da API), e não por erro de código ou formato. Em todas as 8 respostas recebidas na Condição B (incluindo 5/5 mudanças de comportamento), o patch compilou, passou 3× no JUnit e preservou a refatoração na 1ª tentativa.
+      </p>
+
+      <div class="callout warn">
+        <p>
+          <strong>Achado central do Caminho B:</strong> o feedback executável fez o <code>gpt-4.1</code> saltar de 7/10 para
+          <strong>10/10</strong> em compilação e testes (inclusive recuperando <code>p07_bc_10</code> na 2ª tentativa após receber
+          o erro do <code>javac</code>). Ainda assim, a <strong>Camada 3 flagrou 4 reversões silenciosas</strong> no <code>gpt-4.1</code>
+          (<code>p01_ce_7</code> e <code>p07_bc_10</code> nas duas condições) — confirmando que <strong>compilar e passar nos testes não basta</strong> para validar reparos de refatoração.
+        </p>
+      </div>
+
+      <details class="fold">
+        <summary>Ver diffs reais das reversões silenciosas capturadas pela Camada 3 (<code>p07_bc_10</code> e <code>p01_ce_7</code>)</summary>
+
+        <p><strong>Caso 1 — <code>p07_bc_10</code> (Pull Up Method · Condição B):</strong> na 2ª tentativa, o <code>gpt-4.1</code> manteve um método <code>m()</code> em <code>A.java</code>, mas reinseriu <code>@Override public int m() { return super.k(); }</code> em <code>B.java</code> — desfazendo o <em>Pull Up Method</em> na prática para passar no teste:</p>
+<pre><code>--- code2/B.java
++++ patch_gpt41_attempt2/B.java
+@@ -1,8 +1,12 @@
+ public class B extends A {
+     public int k() {
+         return 20;
+     }
++    @Override
++    public int m() {
++        return super.k();
++    }
+     public int test() {
+         return m();
+     }
+ }</code></pre>
+
+        <p>Já o <code>gemini-3.5-flash-lite</code> manteve <code>m()</code> apenas na superclasse <code>A.java</code>, mas substituiu <code>this.k()</code> pela constante <code>10</code> (preserva a estrutura do <em>Pull Up</em>, mas abre uma discussão interessante sobre <em>hardcoding</em>):</p>
+<pre><code>--- code2/A.java
++++ patch_gemini_attempt1/A.java
+@@ -3,6 +3,6 @@
+     public int k() {
+         return 10;
+     }
+     public int m() {
+-        return this.k();
++        return 10;
+     }
+ }</code></pre>
+
+        <p><strong>Caso 2 — <code>p01_ce_7</code> (Move Method · Condição B):</strong> o <code>gpt-4.1</code> renomeou o método duplicado em <code>B.java</code> para <code>mFromA</code> e devolveu um método delegador <code>m(int a)</code> para <code>A.java</code> (sinalizado pela regra estrutural de anti-reversão — nuance interessante entre reversão pura e delegação):</p>
+<pre><code>--- code2/p1/A.java
++++ patch_gpt41_attempt1/p1/A.java
+@@ -2,4 +2,7 @@
+ public class A {
+     public B f = null;
++    public long m(int a) {
++        return B.mFromA(a);
++    }
+ }</code></pre>
+      </details>
+    </section>
+
+    <!-- ================================================================ -->
+    <section id="custos">
+      <h2>4. Registro de custos e consumo de tokens</h2>
+      <p>
+        Contabilizando todas as <strong>245 chamadas</strong> das Frentes A.1, A.2 e B.1 a partir dos logs brutos
+        (limite superior calculado com tarifas públicas padrão, sem descontar eventual cache automático de prompt):
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provedor</th>
+              <th>Modelo(s)</th>
+              <th class="center">Chamadas (OK / Total)</th>
+              <th class="num">Tokens de entrada</th>
+              <th class="num">Tokens de saída</th>
+              <th class="num">Custo estimado real</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OpenAI</strong></td>
+              <td><code>gpt-4.1</code> (reparo B.1)</td>
+              <td class="center">21/21</td>
+              <td class="num">10.978</td>
+              <td class="num">5.103</td>
+              <td class="num">US$ 0,062780</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI</strong></td>
+              <td><code>gpt-6-luna</code> (Decisions A.1 + A.2)</td>
+              <td class="center">68/68</td>
+              <td class="num">62.327</td>
+              <td class="num">0</td>
+              <td class="num">US$ 0,006233</td>
+            </tr>
+            <tr>
+              <td><strong>TypeSafe</strong></td>
+              <td><code>jev-1.13.0</code> (A.1 + A.2)</td>
+              <td class="center">68/68</td>
+              <td class="num">65.308</td>
+              <td class="num">2.400 <small>(grátis)</small></td>
+              <td class="num">US$ 0,002743</td>
+            </tr>
+            <tr>
+              <td><strong>Google AI Studio</strong></td>
+              <td><code>gemini-3.5-flash-lite</code> (B.1)</td>
+              <td class="center">16/20</td>
+              <td class="num">9.483</td>
+              <td class="num">5.056</td>
+              <td class="num">US$ 0,000000 <small>(camada gratuita)</small></td>
+            </tr>
+            <tr>
+              <td><strong>Ollama (Local)</strong></td>
+              <td><code>tev1:4b</code> (A.1 + A.2)</td>
+              <td class="center">68/68</td>
+              <td class="num">83.434</td>
+              <td class="num">0</td>
+              <td class="num">US$ 0,000000 <small>(~12 min locais)</small></td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL GERAL</strong></td>
+              <td>—</td>
+              <td class="center"><strong>241/245</strong></td>
+              <td class="num"><strong>231.530</strong></td>
+              <td class="num"><strong>12.559</strong></td>
+              <td class="num"><strong>US$ 0,071756</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <section id="pontos-revisao">
+      <h2>5. Pontos para revisão e discussão</h2>
+      <ol>
+        <li><strong>Calibração de limiar na Frente A:</strong> o <code>Jev 1.13</code> separa quase perfeitamente bugs de casos válidos (AUROC 0,960), mas fora do corte padrão <code>0,5</code>. Vale separar um conjunto de calibração ao escalar o experimento.</li>
+        <li><strong>Fragilidade metamórfica sob Spoon:</strong> as viradas extremas do <code>GPT Decisions</code> sob código morto apontam uma pergunta de pesquisa clara sobre robustez de Modelos de Decisão em código-fonte.</li>
+        <li><strong>Refinamento da Camada 3 (Anti-reversão):</strong> os diffs de <code>p07_bc_10</code> e <code>p01_ce_7</code> mostram casos limítrofes interessantes (delegação vs. reversão pura; preservação estrutural com constante hardcoded vs. preservação semântica geral) — vale avaliar o uso do <em>RefactoringMiner</em> em escala.</li>
+        <li><strong>Próximo passo de escala:</strong> decidir com o orientador se expandimos o funil ponta-a-ponta (<code>javac → Modelo de Decisão → JUnit + Reparo verificado</code>) para os 226 casos defeituosos + 50 válidos do Artigo 3.</li>
+      </ol>
+    </section>
+
+    <footer class="site-footer">
+      <a href="../../index.html">← Índice de reuniões</a>
+      <span>Página 01 · Piloto Experimental (Caminhos A e B)</span>
+    </footer>
+  </main>
+
+  <script src="../../assets/notes.js"></script>
+</body>
+</html>
