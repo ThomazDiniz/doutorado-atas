@@ -14,7 +14,6 @@
   --bad-text: #991b1b;
   --code-bg: #f3f4f6;
   --radius: 8px;
-  --max-width: 920px;
 }
 
 * {
@@ -45,9 +44,9 @@ a:hover {
 }
 
 .page {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 2rem 1.25rem 5.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 1.75rem 2rem 5.5rem;
 }
 
 .topbar {
@@ -413,9 +412,9 @@ footer.site-footer {
   bottom: 20px;
   z-index: 1001;
   width: 360px;
-  height: 300px;
-  min-width: 260px;
-  min-height: 200px;
+  height: 280px;
+  min-width: 240px;
+  min-height: 160px;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 32px);
   display: flex;
@@ -451,14 +450,22 @@ footer.site-footer {
 .notes-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.55rem 0.7rem 0.55rem 1.35rem;
-  background: #f8fafc;
+  justify-content: flex-start;
+  width: 100%;
+  border: none;
   border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.85rem 0.55rem 1.45rem;
+  background: #f8fafc;
+  font-family: inherit;
   font-size: 0.88rem;
   font-weight: 600;
   color: #111827;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notes-header:hover {
+  background: #f1f5f9;
 }
 
 .notes-header-title {
