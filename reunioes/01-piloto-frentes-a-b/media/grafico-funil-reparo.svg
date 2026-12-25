@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" role="img" aria-label="Funil de validação em 3 camadas do Caminho do Reparo nos 10 casos defeituosos">
+  <rect width="860" height="390" fill="#ffffff" rx="8"/>
+  <style>
+    .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #111827; }
+    .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #52606d; }
+    .axis { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #64748b; }
+    .model { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #111827; }
+    .cond { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #52606d; }
+    .val { font: 700 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #1f2937; }
+    .warn { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #b91c1c; }
+    .ok { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #065f46; }
+    .foot { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #64748b; }
+  </style>
+
+  <text x="32" y="30" class="title">Caminho do Reparo: funil de validação em 3 camadas (10 casos com bug)</text>
+  <text x="32" y="49" class="sub">Quantos patches passam em cada filtro: gerados → compilam (Java 21) → passam no JUnit (3×) → preservam a refatoração</text>
+
+  <!-- Legenda -->
+  <rect x="32" y="66" width="13" height="13" rx="3" fill="#cbd5e1"/>
+  <text x="50" y="77" class="sub">Gerados</text>
+  <rect x="130" y="66" width="13" height="13" rx="3" fill="#60a5fa"/>
+  <text x="148" y="77" class="sub">Camada 1: Compilam</text>
+  <rect x="302" y="66" width="13" height="13" rx="3" fill="#2563eb"/>
+  <text x="320" y="77" class="sub">Camada 2: Passam JUnit 3×</text>
+  <rect x="515" y="66" width="13" height="13" rx="3" fill="#059669"/>
+  <text x="533" y="77" class="sub">Camada 3: Preservam a refatoração</text>
+
+  <!-- Grade horizontal: 0 a 10 casos, y=300 a y=110 (19px por caso) -->
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="62" y1="300" x2="828" y2="300" stroke="#94a3b8"/>
+    <line x1="62" y1="262" x2="828" y2="262" stroke-dasharray="3,3"/>
+    <line x1="62" y1="224" x2="828" y2="224" stroke-dasharray="3,3"/>
+    <line x1="62" y1="186" x2="828" y2="186" stroke-dasharray="3,3"/>
+    <line x1="62" y1="148" x2="828" y2="148" stroke-dasharray="3,3"/>
+    <line x1="62" y1="110" x2="828" y2="110" stroke-dasharray="3,3"/>
+  </g>
+  <g class="axis" text-anchor="end">
+    <text x="52" y="304">0</text>
+    <text x="52" y="266">2</text>
+    <text x="52" y="228">4</text>
+    <text x="52" y="190">6</text>
+    <text x="52" y="152">8</text>
+    <text x="52" y="114">10</text>
+  </g>
+
+  <!-- Grupo 1: gpt-4.1 Sem feedback (10, 10, 7, 5) -->
+  <g transform="translate(88,0)">
+    <rect x="0"   y="110" width="32" height="190" rx="3" fill="#cbd5e1"/><text x="16"  y="104" text-anchor="middle" class="val">10</text>
+    <rect x="38"  y="110" width="32" height="190" rx="3" fill="#60a5fa"/><text x="54"  y="104" text-anchor="middle" class="val">10</text>
+    <rect x="76"  y="167" width="32" height="133" rx="3" fill="#2563eb"/><text x="92"  y="161" text-anchor="middle" class="val">7</text>
+    <rect x="114" y="205" width="32" height="95"  rx="3" fill="#059669"/><text x="130" y="199" text-anchor="middle" class="val">5</text>
+    <text x="73" y="322" text-anchor="middle" class="model">gpt-4.1</text>
+    <text x="73" y="338" text-anchor="middle" class="cond">Sem feedback (1 tent.)</text>
+    <text x="73" y="354" text-anchor="middle" class="warn">−2 reversões silenciosas</text>
+  </g>
+
+  <!-- Grupo 2: gpt-4.1 Com feedback (10, 10, 10, 8) -->
+  <g transform="translate(278,0)">
+    <rect x="0"   y="110" width="32" height="190" rx="3" fill="#cbd5e1"/><text x="16"  y="104" text-anchor="middle" class="val">10</text>
+    <rect x="38"  y="110" width="32" height="190" rx="3" fill="#60a5fa"/><text x="54"  y="104" text-anchor="middle" class="val">10</text>
+    <rect x="76"  y="110" width="32" height="190" rx="3" fill="#2563eb"/><text x="92"  y="104" text-anchor="middle" class="val">10</text>
+    <rect x="114" y="148" width="32" height="152" rx="3" fill="#059669"/><text x="130" y="142" text-anchor="middle" class="val">8</text>
+    <text x="73" y="322" text-anchor="middle" class="model">gpt-4.1</text>
+    <text x="73" y="338" text-anchor="middle" class="cond">Com feedback (até 3 tent.)</text>
+    <text x="73" y="354" text-anchor="middle" class="warn">−2 reversões silenciosas</text>
+  </g>
+
+  <!-- Grupo 3: Gemini Sem feedback (8*, 8, 7, 7) -->
+  <g transform="translate(468,0)">
+    <rect x="0"   y="148" width="32" height="152" rx="3" fill="#cbd5e1"/><text x="16"  y="142" text-anchor="middle" class="val">8*</text>
+    <rect x="38"  y="148" width="32" height="152" rx="3" fill="#60a5fa"/><text x="54"  y="142" text-anchor="middle" class="val">8</text>
+    <rect x="76"  y="167" width="32" height="133" rx="3" fill="#2563eb"/><text x="92"  y="161" text-anchor="middle" class="val">7</text>
+    <rect x="114" y="167" width="32" height="133" rx="3" fill="#059669"/><text x="130" y="161" text-anchor="middle" class="val">7</text>
+    <text x="73" y="322" text-anchor="middle" class="model">Gemini 3.5 Flash-Lite</text>
+    <text x="73" y="338" text-anchor="middle" class="cond">Sem feedback (1 tent.)</text>
+    <text x="73" y="354" text-anchor="middle" class="ok">0 reversões</text>
+  </g>
+
+  <!-- Grupo 4: Gemini Com feedback (8*, 8, 8, 8) -->
+  <g transform="translate(658,0)">
+    <rect x="0"   y="148" width="32" height="152" rx="3" fill="#cbd5e1"/><text x="16"  y="142" text-anchor="middle" class="val">8*</text>
+    <rect x="38"  y="148" width="32" height="152" rx="3" fill="#60a5fa"/><text x="54"  y="142" text-anchor="middle" class="val">8</text>
+    <rect x="76"  y="148" width="32" height="152" rx="3" fill="#2563eb"/><text x="92"  y="142" text-anchor="middle" class="val">8</text>
+    <rect x="114" y="148" width="32" height="152" rx="3" fill="#059669"/><text x="130" y="142" text-anchor="middle" class="val">8</text>
+    <text x="73" y="322" text-anchor="middle" class="model">Gemini 3.5 Flash-Lite</text>
+    <text x="73" y="338" text-anchor="middle" class="cond">Com feedback (até 3 tent.)</text>
+    <text x="73" y="354" text-anchor="middle" class="ok">0 reversões · 8/8 respondidos</text>
+  </g>
+
+  <text x="32" y="380" class="foot">* No Gemini (camada gratuita), 2 casos em cada condição falharam na rede por pico de demanda da API (erro HTTP 503), sem gerar patch.</text>
+</svg>

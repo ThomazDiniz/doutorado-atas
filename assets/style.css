@@ -342,7 +342,7 @@ figure.media-card {
 figure.media-card img,
 figure.media-card video {
   display: block;
-  max-width: 100%;
+  max-width: min(100%, 860px);
   height: auto;
   margin: 0 auto;
   border-radius: 4px;

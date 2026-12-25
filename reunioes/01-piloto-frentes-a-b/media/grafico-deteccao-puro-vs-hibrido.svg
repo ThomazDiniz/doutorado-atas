@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 345" role="img" aria-label="Gráfico comparando acerto dos Modelos de Decisão sozinhos versus combinados com o compilador javac">
+  <rect width="820" height="345" fill="#ffffff" rx="8"/>
+  <style>
+    .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #111827; }
+    .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #52606d; }
+    .axis { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #64748b; }
+    .model { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #111827; }
+    .note { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #52606d; }
+    .val { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #1f2937; }
+    .val-hi { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: #065f46; }
+  </style>
+
+  <text x="32" y="30" class="title">Caminho da Detecção: acerto geral nos 15 casos (sozinho vs. com compilador javac)</text>
+  <text x="32" y="49" class="sub">Percentual de classificação correta nas 3 classes (corte fixo em 0,5 · execução base)</text>
+
+  <!-- Legenda -->
+  <rect x="32" y="66" width="14" height="14" rx="3" fill="#94a3b8"/>
+  <text x="52" y="77" class="sub">Modelo sozinho (decide tudo)</text>
+  <rect x="245" y="66" width="14" height="14" rx="3" fill="#2563eb"/>
+  <text x="265" y="77" class="sub">Híbrido (javac + modelo de decisão)</text>
+  <rect x="495" y="66" width="14" height="14" rx="3" fill="#059669"/>
+  <text x="515" y="77" class="sub">Melhor resultado no piloto (local e gratuito)</text>
+
+  <!-- Linhas de grade (0% a 100%, y=275 a y=105 -> 170px = 100%) -->
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="68" y1="275" x2="788" y2="275" stroke="#cbd5e1"/>
+    <line x1="68" y1="232.5" x2="788" y2="232.5" stroke-dasharray="3,3"/>
+    <line x1="68" y1="190" x2="788" y2="190" stroke-dasharray="3,3"/>
+    <line x1="68" y1="147.5" x2="788" y2="147.5" stroke-dasharray="3,3"/>
+    <line x1="68" y1="105" x2="788" y2="105" stroke-dasharray="3,3"/>
+  </g>
+  <g class="axis" text-anchor="end">
+    <text x="58" y="279">0%</text>
+    <text x="58" y="236.5">25%</text>
+    <text x="58" y="194">50%</text>
+    <text x="58" y="151.5">75%</text>
+    <text x="58" y="109">100%</text>
+  </g>
+
+  <!-- Grupo 1: Jev 1.13 (66.7% -> 73.3%) -->
+  <rect x="132" y="161.6" width="58" height="113.4" rx="4" fill="#94a3b8"/>
+  <text x="161" y="154" text-anchor="middle" class="val">66,7%</text>
+  <text x="161" y="266" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#ffffff">10/15</text>
+
+  <rect x="200" y="150.4" width="58" height="124.6" rx="4" fill="#2563eb"/>
+  <text x="229" y="143" text-anchor="middle" class="val">73,3%</text>
+  <text x="229" y="266" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#ffffff">11/15</text>
+
+  <text x="195" y="300" text-anchor="middle" class="model">Jev 1.13 (TypeSafe)</text>
+  <text x="195" y="317" text-anchor="middle" class="note">AUROC 0,96 · pede ajuste de corte</text>
+
+  <!-- Grupo 2: GPT Decisions (66.7% -> 80.0%) -->
+  <rect x="372" y="161.6" width="58" height="113.4" rx="4" fill="#94a3b8"/>
+  <text x="401" y="154" text-anchor="middle" class="val">66,7%</text>
+  <text x="401" y="266" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#ffffff">10/15</text>
+
+  <rect x="440" y="139" width="58" height="136" rx="4" fill="#2563eb"/>
+  <text x="469" y="131" text-anchor="middle" class="val">80,0%</text>
+  <text x="469" y="266" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#ffffff">12/15</text>
+
+  <text x="435" y="300" text-anchor="middle" class="model">GPT Decisions (OpenAI)</text>
+  <text x="435" y="317" text-anchor="middle" class="note">Rápido (~0,37 s/caso)</text>
+
+  <!-- Grupo 3: Tev1 4B local (33.3% -> 93.3%) -->
+  <rect x="612" y="218.4" width="58" height="56.6" rx="4" fill="#94a3b8"/>
+  <text x="641" y="211" text-anchor="middle" class="val">33,3%</text>
+  <text x="641" y="266" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#ffffff">5/15</text>
+
+  <rect x="680" y="116.4" width="58" height="158.6" rx="4" fill="#059669"/>
+  <text x="709" y="109" text-anchor="middle" class="val-hi">93,3%</text>
+  <text x="709" y="266" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#ffffff">14/15</text>
+
+  <text x="675" y="300" text-anchor="middle" class="model">Tev1 4B (Local / Ollama)</text>
+  <text x="675" y="317" text-anchor="middle" class="note">0 falsos alarmes nos casos válidos</text>
+</svg>
