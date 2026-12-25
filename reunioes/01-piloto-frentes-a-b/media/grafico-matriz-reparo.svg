@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-label="Matriz caso a caso dos resultados do Caminho do Reparo">
+  <rect width="860" height="470" fill="#ffffff" rx="8"/>
+  <style>
+    text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+    .title { font-weight: 700; font-size: 15.5px; fill: #111827; }
+    .sub { font-weight: 400; font-size: 12px; fill: #52606d; }
+    .colh { font-weight: 700; font-size: 12px; fill: #111827; }
+    .cols { font-weight: 400; font-size: 11px; fill: #64748b; }
+    .cid { font-family: Consolas, Menlo, monospace; font-weight: 700; font-size: 11.5px; fill: #111827; }
+    .cref { font-weight: 400; font-size: 11.5px; fill: #475569; }
+    .grp { font-weight: 700; font-size: 11px; fill: #475569; letter-spacing: 0.4px; }
+    .cell { font-weight: 700; font-size: 11px; }
+  </style>
+  <text x="28" y="28" class="title">Caminho do Reparo: resultado caso a caso (10 casos com bug × 4 cenários)</text>
+  <text x="28" y="46" class="sub">Cada célula mostra onde o patch parou ou se passou nas 3 camadas · somando os dois modelos, 10/10 casos têm solução válida</text>
+  <rect x="28" y="60" width="13" height="13" rx="3" fill="#d1fae5" stroke="#059669"/>
+  <text x="46" y="71" class="sub">Preservou (3 camadas)</text>
+  <rect x="208" y="60" width="13" height="13" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="226" y="71" class="sub">Reversão silenciosa</text>
+  <rect x="372" y="60" width="13" height="13" rx="3" fill="#fef3c7" stroke="#d97706"/>
+  <text x="390" y="71" class="sub">Falhou no JUnit</text>
+  <rect x="514" y="60" width="13" height="13" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="532" y="71" class="sub">Sem resposta (HTTP 503)</text>
+  <text x="371.0" y="102" text-anchor="middle" class="colh">gpt-4.1</text>
+  <text x="371.0" y="116" text-anchor="middle" class="cols">Sem feedback</text>
+  <text x="503.0" y="102" text-anchor="middle" class="colh">gpt-4.1</text>
+  <text x="503.0" y="116" text-anchor="middle" class="cols">Com feedback</text>
+  <text x="635.0" y="102" text-anchor="middle" class="colh">Gemini Flash-Lite</text>
+  <text x="635.0" y="116" text-anchor="middle" class="cols">Sem feedback</text>
+  <text x="767.0" y="102" text-anchor="middle" class="colh">Gemini Flash-Lite</text>
+  <text x="767.0" y="116" text-anchor="middle" class="cols">Com feedback</text>
+  <text x="28" y="139" class="grp">ERROS DE COMPILAÇÃO (5)</text>
+  <text x="28" y="165" class="cid">p01_ce_7</text>
+  <text x="128" y="165" class="cref">Move Method</text>
+  <rect x="310" y="148" width="122" height="25" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="371.0" y="165" text-anchor="middle" class="cell" fill="#991b1b">Reversão</text>
+  <rect x="442" y="148" width="122" height="25" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="503.0" y="165" text-anchor="middle" class="cell" fill="#991b1b">Reversão</text>
+  <rect x="574" y="148" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="635.0" y="165" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="706" y="148" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="165" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <text x="28" y="195" class="cid">p02_ce_11</text>
+  <text x="128" y="195" class="cref">Pull Up Method</text>
+  <rect x="310" y="178" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="371.0" y="195" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="442" y="178" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="195" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="178" width="122" height="25" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="635.0" y="195" text-anchor="middle" class="cell" fill="#64748b">HTTP 503</text>
+  <rect x="706" y="178" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="195" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <text x="28" y="225" class="cid">p03_ce_74</text>
+  <text x="128" y="225" class="cref">Extract Method</text>
+  <rect x="310" y="208" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="371.0" y="225" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="442" y="208" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="225" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="208" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="635.0" y="225" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="706" y="208" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="225" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <text x="28" y="255" class="cid">p04_ce_130</text>
+  <text x="128" y="255" class="cref">Inline Method</text>
+  <rect x="310" y="238" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="371.0" y="255" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="442" y="238" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="255" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="238" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="635.0" y="255" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="706" y="238" width="122" height="25" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="767.0" y="255" text-anchor="middle" class="cell" fill="#64748b">HTTP 503</text>
+  <text x="28" y="285" class="cid">p05_ce_9</text>
+  <text x="128" y="285" class="cref">Push Down Field</text>
+  <rect x="310" y="268" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="371.0" y="285" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="442" y="268" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="285" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="268" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="635.0" y="285" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="706" y="268" width="122" height="25" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="767.0" y="285" text-anchor="middle" class="cell" fill="#64748b">HTTP 503</text>
+  <line x1="28" y1="302" x2="828" y2="302" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="28" y="317" class="grp">MUDANÇAS DE COMPORTAMENTO (5)</text>
+  <text x="28" y="343" class="cid">p06_bc_12</text>
+  <text x="128" y="343" class="cref">Push Down Method</text>
+  <rect x="310" y="326" width="122" height="25" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="371.0" y="343" text-anchor="middle" class="cell" fill="#92400e">Falhou JUnit</text>
+  <rect x="442" y="326" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="343" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="326" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="635.0" y="343" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="706" y="326" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="343" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <text x="28" y="373" class="cid">p07_bc_10</text>
+  <text x="128" y="373" class="cref">Pull Up Method</text>
+  <rect x="310" y="356" width="122" height="25" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="371.0" y="373" text-anchor="middle" class="cell" fill="#991b1b">Reversão</text>
+  <rect x="442" y="356" width="122" height="25" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="503.0" y="373" text-anchor="middle" class="cell" fill="#991b1b">Reversão (t.2)</text>
+  <rect x="574" y="356" width="122" height="25" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="635.0" y="373" text-anchor="middle" class="cell" fill="#64748b">HTTP 503</text>
+  <rect x="706" y="356" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="373" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <text x="28" y="403" class="cid">p08_bc_72</text>
+  <text x="128" y="403" class="cref">Change Signature</text>
+  <rect x="310" y="386" width="122" height="25" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="371.0" y="403" text-anchor="middle" class="cell" fill="#92400e">Falhou JUnit</text>
+  <rect x="442" y="386" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="403" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="386" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="635.0" y="403" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="706" y="386" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="403" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <text x="28" y="433" class="cid">p09_bc_315</text>
+  <text x="128" y="433" class="cref">Extract Method</text>
+  <rect x="310" y="416" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="371.0" y="433" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="442" y="416" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="433" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="416" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="635.0" y="433" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="706" y="416" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="433" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <text x="28" y="463" class="cid">p10_bc_4</text>
+  <text x="128" y="463" class="cref">Encapsulate Field</text>
+  <rect x="310" y="446" width="122" height="25" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="371.0" y="463" text-anchor="middle" class="cell" fill="#92400e">Falhou JUnit</text>
+  <rect x="442" y="446" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="503.0" y="463" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+  <rect x="574" y="446" width="122" height="25" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="635.0" y="463" text-anchor="middle" class="cell" fill="#92400e">Falhou JUnit</text>
+  <rect x="706" y="446" width="122" height="25" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="767.0" y="463" text-anchor="middle" class="cell" fill="#065f46">OK (3 camadas)</text>
+</svg>

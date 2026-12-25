@@ -209,8 +209,18 @@
 
       <ul>
         <li><strong>Por que o <code>Tev1 4B</code> local saltou tanto?</strong> Sozinho, ele marcava quase tudo como erro de compilação. Quando o <code>javac</code> assume essa parte de graça, o <code>Tev1 4B</code> acerta 4 de 5 mudanças de comportamento e não erra nenhum caso válido (14/15 no total).</li>
-        <li><strong>O detalhe escondido do <code>Jev 1.13</code>:</strong> no corte fixo de <code>0,5</code> ele acertou só 1 de 5 bugs de comportamento, mas a nota de ordenação (AUROC de <strong>0,960</strong>) mostra que ele quase sempre deu notas maiores para os bugs (<code>0,23</code> a <code>0,56</code>) do que para os válidos (<code>0,17</code> a <code>0,28</code>). Em outras palavras: ele sabe separar os dois grupos muito bem, só precisa calibrar o ponto de corte para perto de <code>0,30</code>.</li>
+        <li><strong>O detalhe escondido do <code>Jev 1.13</code>:</strong> no corte fixo de <code>0,5</code> ele acertou só 1 de 5 bugs de comportamento, mas a nota de ordenação (AUROC de <strong>0,960</strong>) mostra que ele quase sempre deu notas maiores para os bugs (<code>0,23</code> a <code>0,56</code>) do que para os válidos (<code>0,17</code> a <code>0,28</code>). Em outras palavras: ele sabe separar os dois grupos muito bem, só precisa calibrar o ponto de corte para perto de <code>0,33</code>.</li>
       </ul>
+
+      <figure class="media-card">
+        <img src="media/grafico-distribuicao-comportamento.svg" alt="Boxplot e pontos individuais da distribuição de escores na pergunta de comportamento nos 10 casos compiláveis">
+        <figcaption>Figura 2: Distribuição dos escores na pergunta de mudança de comportamento (10 casos compiláveis). O gráfico mostra o corredor limpo do Jev 1.13 entre 0,28 e 0,39 (onde um corte em ~0,33 acerta 9/10) e a separação do Tev1 4B perto de 0,50.</figcaption>
+      </figure>
+
+      <figure class="media-card">
+        <img src="media/grafico-distribuicao-compilacao.svg" alt="Boxplot e pontos individuais da distribuição de escores na pergunta de compilação nos 15 casos">
+        <figcaption>Figura 3: Distribuição dos escores na pergunta de erro de compilação (todos os 15 casos). Fica visível por que o Tev1 4B erra quando roda sozinho (todas as notas acima de 0,50) e por que o GPT Decisions separa 100% com corte perto de 0,85.</figcaption>
+      </figure>
 
       <h3>2.2 Teste de estresse: edições cosméticas (Spoon) e diffs reais</h3>
       <p>
@@ -219,9 +229,28 @@
         grandes (<code>lettuce</code> e <code>spring-boot</code>, 24 chamadas).
       </p>
 
+      <p>
+        Na <strong>Figura 4</strong>, todas as barras contam quantos dos 15 casos <strong>trocaram de veredito</strong> (cruzaram o corte <code>0,50</code>) na pergunta de comportamento:
+      </p>
+      <ul>
+        <li><strong>Cinza (controle sem Spoon):</strong> quantos casos trocaram de veredito rodando o <em>mesmo código</em> 3 vezes seguidas, para separar instabilidade aleatória do efeito do Spoon.</li>
+        <li><strong>Laranja (Spoon, perto do muro):</strong> casos que <strong>trocaram de veredito</strong> após a edição cosmética, mas com pelo menos uma das notas na zona de dúvida (entre <code>0,30</code> e <code>0,70</code>, ex.: <code>0,47 → 0,54</code>).</li>
+        <li><strong>Vermelho (Spoon, virada extrema):</strong> casos que <strong>trocaram de veredito saindo de alta confiança de um lado para alta confiança do outro</strong> (<code>&lt; 0,30 ↔ &gt; 0,70</code>, como <code>0,75 → 0,25</code> e <code>0,29 → 0,86</code>).</li>
+      </ul>
+
       <figure class="media-card">
-        <img src="media/grafico-robustez-spoon.svg" alt="Gráfico comparando estabilidade dos modelos em repetições idênticas versus edições cosméticas com Spoon">
-        <figcaption>Figura 2: Trocas de decisão na pergunta de comportamento. Mesmo sendo 100% determinístico em chamadas idênticas, o GPT Decisions virou o veredito em 4 casos sob código morto — 2 deles de forma extrema.</figcaption>
+        <img src="media/grafico-robustez-spoon.svg" alt="Gráfico comparando trocas de veredito sem alterar o código versus após edições cosméticas com Spoon">
+        <figcaption>Figura 4: Quantidade de trocas de veredito (cruzando 0,50) na pergunta de comportamento, comparando repetições do mesmo código (cinza) contra variantes Spoon (laranja = perto de 0,50; vermelho = extremo a extremo).</figcaption>
+      </figure>
+
+      <figure class="media-card">
+        <img src="media/grafico-deslocamento-spoon.svg" alt="Deslocamento individual das notas de comportamento entre código base e variante Spoon nos 15 casos">
+        <figcaption>Figura 5: Deslocamento individual de cada nota (Base ○ → ● Spoon) na pergunta de comportamento. Torna visível a magnitude dos saltos do GPT Decisions em p02_ce_11, p03_ce_74, p10_bc_4 e p15_ok_26.</figcaption>
+      </figure>
+
+      <figure class="media-card">
+        <img src="media/grafico-diffs-reais.svg" alt="Distribuição das notas dos 3 modelos nos 8 diffs reais sem compilação">
+        <figcaption>Figura 6: Distribuição das notas nos 8 diffs reais sem compilação (maior nota entre P1 e P2). Jev 1.13 e Tev1 4B ficam abaixo de 0,50 em todos os casos, enquanto o GPT Decisions dispara 2 alarmes altos em diffs válidos (#21 e #23).</figcaption>
       </figure>
 
       <ul>
@@ -254,7 +283,12 @@
 
       <figure class="media-card">
         <img src="media/grafico-funil-reparo.svg" alt="Funil de validação em 3 camadas do Caminho do Reparo nos 10 casos defeituosos">
-        <figcaption>Figura 3: Funil completo nos 10 casos com bug. O feedback faz o gpt-4.1 chegar a 10/10 em compilação e testes, mas a Camada 3 derruba 2 casos em cada condição por desfazerem a refatoração.</figcaption>
+        <figcaption>Figura 7: Funil completo nos 10 casos com bug. O feedback faz o gpt-4.1 chegar a 10/10 em compilação e testes, mas a Camada 3 derruba 2 casos em cada condição por desfazerem a refatoração.</figcaption>
+      </figure>
+
+      <figure class="media-card">
+        <img src="media/grafico-matriz-reparo.svg" alt="Matriz caso a caso dos 10 casos defeituosos nos 4 cenários de reparo">
+        <figcaption>Figura 8: Visão caso a caso do Caminho do Reparo. Evidencia que as reversões do gpt-4.1 se concentraram em p01_ce_7 e p07_bc_10, que o feedback destravou 3 casos de mudança de comportamento e que, combinando os dois modelos, 10/10 casos têm reparo válido.</figcaption>
       </figure>
 
       <div class="table-wrap">
