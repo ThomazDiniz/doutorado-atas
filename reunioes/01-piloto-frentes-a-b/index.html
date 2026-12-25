@@ -10,7 +10,7 @@
   <main class="page">
     <nav class="topbar" aria-label="Navegação">
       <a href="../../index.html">← Voltar ao Índice de Atas</a>
-      <span>Reunião 01 · Prevista: 06/01/2027 · Experimentos executados em: 23/12/2026</span>
+      <span>Reunião 01 · 23/12/2026</span>
     </nav>
 
     <header class="hero">
@@ -245,12 +245,12 @@
 
       <figure class="media-card">
         <img src="media/grafico-deslocamento-spoon.svg" alt="Deslocamento individual das notas de comportamento entre código base e variante Spoon nos 15 casos">
-        <figcaption>Figura 5: Deslocamento individual de cada nota (Base ○ → ● Spoon) na pergunta de comportamento. Torna visível a magnitude dos saltos do GPT Decisions em p02_ce_11, p03_ce_74, p10_bc_4 e p15_ok_26.</figcaption>
+        <figcaption>Figura 5: Deslocamento individual de cada nota (Base ○ → ● Spoon) na pergunta de comportamento (CE = Erro de Compilação · BC = Mudança de Comportamento · OK = Refatoração Válida). Torna visível a magnitude dos saltos do GPT Decisions em p02_ce_11, p03_ce_74, p10_bc_4 e p15_ok_26.</figcaption>
       </figure>
 
       <figure class="media-card">
         <img src="media/grafico-diffs-reais.svg" alt="Distribuição das notas dos 3 modelos nos 8 diffs reais sem compilação">
-        <figcaption>Figura 6: Distribuição das notas nos 8 diffs reais sem compilação (maior nota entre P1 e P2). Jev 1.13 e Tev1 4B ficam abaixo de 0,50 em todos os casos, enquanto o GPT Decisions dispara 2 alarmes altos em diffs válidos (#21 e #23).</figcaption>
+        <figcaption>Figura 6: Distribuição das notas nos 8 diffs reais sem compilação (maior nota entre P1 e P2). Qualquer ponto à direita de 0,50 significa que o modelo marcou possível bug: Jev 1.13 e Tev1 4B ficaram abaixo de 0,50 em todos os casos, enquanto o GPT Decisions gerou 2 falsos positivos em diffs julgados válidos pelo GPT-5.4 (#21 com 0,86 e #23 com 0,93).</figcaption>
       </figure>
 
       <ul>
