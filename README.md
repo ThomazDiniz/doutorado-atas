@@ -17,8 +17,11 @@ doutorado-atas/
 ├── assets/
 │   ├── style.css                      # Estilo leve compartilhado
 │   └── notes.js                       # Bloco flutuante de anotações locais por página
+├── referencias/
+│   └── validacao-3-camadas.html       # Referência reutilizável das 3 camadas + anti-reversão
 └── reunioes/
     └── 01-piloto-frentes-a-b/
         ├── index.html                 # Página 01: Piloto (Detecção e Reparo)
+        ├── casos.html                 # Os 15 casos Java lado a lado com âncoras
         └── media/                     # Gráficos, imagens e vídeos da reunião
 ```

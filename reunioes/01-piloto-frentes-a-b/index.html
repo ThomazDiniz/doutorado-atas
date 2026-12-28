@@ -213,12 +213,288 @@
       </ul>
 
       <figure class="media-card">
-        <img src="media/grafico-distribuicao-comportamento.svg" alt="Boxplot e pontos individuais da distribuição de escores na pergunta de comportamento nos 10 casos compiláveis">
+        <svg class="interactive-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 485" role="img" aria-label="Distribuição dos escores: Pergunta de Comportamento (10 casos compiláveis)">
+  <rect width="900" height="485" fill="#ffffff" rx="8"/>
+  <text x="28" y="28" class="ic-title">Distribuição dos escores: Pergunta de Comportamento (10 casos compiláveis)</text>
+  <text x="28" y="46" class="ic-sub">Cada ponto é um caso (com caixa de quartis e mediana) · evidencia onde posicionar o ponto de corte</text>
+  <circle cx="34" cy="68" r="5.5" fill="#dc2626"/>
+  <text x="46" y="72" class="ic-sub">Mudança de Comportamento (5)</text>
+  <circle cx="290" cy="68" r="5.5" fill="#2563eb"/>
+  <text x="302" y="72" class="ic-sub">Refatoração Válida (5)</text>
+  <line x1="518" y1="68" x2="542" y2="68" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="548" y="72" class="ic-sub">Corte fixo (0,50)</text>
+  <rect x="678" y="61" width="14" height="13" rx="2" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1"/>
+  <text x="698" y="72" class="ic-sub">Faixa de separação</text>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="168.0" y1="100" x2="168.0" y2="444" stroke="#cbd5e1"/>
+    <line x1="236.0" y1="100" x2="236.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="304.0" y1="100" x2="304.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="372.0" y1="100" x2="372.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="440.0" y1="100" x2="440.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="508.0" y1="100" x2="508.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="576.0" y1="100" x2="576.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="644.0" y1="100" x2="644.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="712.0" y1="100" x2="712.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="780.0" y1="100" x2="780.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="848.0" y1="100" x2="848.0" y2="444" stroke="#cbd5e1"/>
+  </g>
+  <g class="ic-axis" text-anchor="middle">
+    <text x="168.0" y="462">0.0</text>
+    <text x="236.0" y="462">0.1</text>
+    <text x="304.0" y="462">0.2</text>
+    <text x="372.0" y="462">0.3</text>
+    <text x="440.0" y="462">0.4</text>
+    <text x="508.0" y="462">0.5</text>
+    <text x="576.0" y="462">0.6</text>
+    <text x="644.0" y="462">0.7</text>
+    <text x="712.0" y="462">0.8</text>
+    <text x="780.0" y="462">0.9</text>
+    <text x="848.0" y="462">1.0</text>
+  </g>
+  <line x1="508.0" y1="96" x2="508.0" y2="448" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="508.0" y="92" text-anchor="middle" class="ic-cut">0,50</text>
+  <rect x="358.4" y="120" width="74.8" height="76" rx="4" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2" data-tip="Jev 1.13 · Faixa de separação&#10;Intervalo: 0,28 a 0,39&#10;corte ~0,33 → 9/10"/>
+  <text x="395.8" y="114" text-anchor="middle" class="ic-bandtxt">corte ~0,33 → 9/10</text>
+  <text x="152" y="154" text-anchor="end" class="ic-model">Jev 1.13</text>
+  <text x="152" y="171" text-anchor="end" class="ic-msub">TypeSafe</text>
+  <line x1="324.4" y1="144" x2="548.8" y2="144" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="324.4" y1="139" x2="324.4" y2="149" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="548.8" y1="139" x2="548.8" y2="149" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <rect x="433.2" y="136.5" width="54.4" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="0.85" data-tip="Jev 1.13 · Mudança de Comportamento (5)&#10;Mín: 0,23 · Q1: 0,39 · Mediana: 0,41 · Q3: 0,47 · Máx: 0,56"/>
+  <line x1="446.8" y1="135.5" x2="446.8" y2="152.5" stroke="#dc2626" stroke-width="2.4" data-tip="Jev 1.13 · Mudança de Comportamento (5)&#10;Mín: 0,23 · Q1: 0,39 · Mediana: 0,41 · Q3: 0,47 · Máx: 0,56"/>
+  <circle cx="324.4" cy="144.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p07_bc_10 · Pull Up Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Comportamento): 0,230&#10;P1 Compilação: 0,09 · P2 Comportamento: 0,23&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p07_bc_10"/>
+  <text x="324.4" y="132.0" text-anchor="middle" class="ic-pt">p07</text>
+  <circle cx="433.2" cy="142.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p08_bc_72 · Change Method Signature (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Comportamento): 0,390&#10;P1 Compilação: 0,11 · P2 Comportamento: 0,39&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p08_bc_72"/>
+  <circle cx="446.8" cy="145.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p06_bc_12 · Push Down Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Comportamento): 0,410&#10;P1 Compilação: 0,13 · P2 Comportamento: 0,41&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p06_bc_12"/>
+  <text x="440.0" y="132.0" text-anchor="middle" class="ic-pt">p08,p06</text>
+  <circle cx="487.6" cy="144.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p10_bc_4 · Encapsulate Field (NetBeans)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Comportamento): 0,470&#10;P1 Compilação: 0,48 · P2 Comportamento: 0,47&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p10_bc_4"/>
+  <text x="487.6" y="132.0" text-anchor="middle" class="ic-pt">p10</text>
+  <circle cx="548.8" cy="144.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p09_bc_315 · Extract Method (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Comportamento): 0,560&#10;P1 Compilação: 0,20 · P2 Comportamento: 0,56&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p09_bc_315"/>
+  <text x="548.8" y="132.0" text-anchor="middle" class="ic-pt">p09</text>
+  <line x1="283.6" y1="172" x2="358.4" y2="172" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="283.6" y1="167" x2="283.6" y2="177" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="358.4" y1="167" x2="358.4" y2="177" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <rect x="290.4" y="164.5" width="13.6" height="15" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" opacity="0.85" data-tip="Jev 1.13 · Refatoração Válida (5)&#10;Mín: 0,17 · Q1: 0,18 · Mediana: 0,18 · Q3: 0,20 · Máx: 0,28"/>
+  <line x1="290.4" y1="163.5" x2="290.4" y2="180.5" stroke="#2563eb" stroke-width="2.4" data-tip="Jev 1.13 · Refatoração Válida (5)&#10;Mín: 0,17 · Q1: 0,18 · Mediana: 0,18 · Q3: 0,20 · Máx: 0,28"/>
+  <circle cx="283.6" cy="167.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p14_ok_6 · Encapsulate Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Comportamento): 0,170&#10;P1 Compilação: 0,11 · P2 Comportamento: 0,17&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p14_ok_6"/>
+  <circle cx="290.4" cy="170.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p11_ok_11 · Move Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Comportamento): 0,180&#10;P1 Compilação: 0,32 · P2 Comportamento: 0,18&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p11_ok_11"/>
+  <circle cx="290.4" cy="173.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p12_ok_21 · Pull Up Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Comportamento): 0,180&#10;P1 Compilação: 0,45 · P2 Comportamento: 0,18&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p12_ok_21"/>
+  <circle cx="304.0" cy="176.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p13_ok_31 · Push Down Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Comportamento): 0,200&#10;P1 Compilação: 0,44 · P2 Comportamento: 0,20&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p13_ok_31"/>
+  <text x="292.1" y="192.0" text-anchor="middle" class="ic-pt">4 casos</text>
+  <circle cx="358.4" cy="172.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p15_ok_26 · Push Down Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Comportamento): 0,280&#10;P1 Compilação: 0,14 · P2 Comportamento: 0,28&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p15_ok_26"/>
+  <text x="358.4" y="192.0" text-anchor="middle" class="ic-pt">p15</text>
+  <line x1="28" y1="215" x2="848" y2="215" stroke="#f1f5f9" stroke-width="1.5"/>
+  <text x="152" y="268" text-anchor="end" class="ic-model">GPT Decisions</text>
+  <text x="152" y="285" text-anchor="end" class="ic-msub">OpenAI</text>
+  <line x1="202.0" y1="258" x2="841.2" y2="258" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="202.0" y1="253" x2="202.0" y2="263" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="841.2" y1="253" x2="841.2" y2="263" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <rect x="467.2" y="250.5" width="367.2" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="0.85" data-tip="GPT Decisions · Mudança de Comportamento (5)&#10;Mín: 0,05 · Q1: 0,44 · Mediana: 0,80 · Q3: 0,98 · Máx: 0,99"/>
+  <line x1="712.0" y1="249.5" x2="712.0" y2="266.5" stroke="#dc2626" stroke-width="2.4" data-tip="GPT Decisions · Mudança de Comportamento (5)&#10;Mín: 0,05 · Q1: 0,44 · Mediana: 0,80 · Q3: 0,98 · Máx: 0,99"/>
+  <circle cx="202.0" cy="258.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p08_bc_72 · Change Method Signature (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Comportamento): 0,050&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,05&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p08_bc_72"/>
+  <text x="202.0" y="246.0" text-anchor="middle" class="ic-pt">p08</text>
+  <circle cx="467.2" cy="258.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p10_bc_4 · Encapsulate Field (NetBeans)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Comportamento): 0,440&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,44&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p10_bc_4"/>
+  <text x="467.2" y="246.0" text-anchor="middle" class="ic-pt">p10</text>
+  <circle cx="712.0" cy="258.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p07_bc_10 · Pull Up Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Comportamento): 0,800&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,80&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p07_bc_10"/>
+  <text x="712.0" y="246.0" text-anchor="middle" class="ic-pt">p07</text>
+  <circle cx="834.4" cy="256.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p06_bc_12 · Push Down Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Comportamento): 0,980&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,98&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p06_bc_12"/>
+  <circle cx="841.2" cy="259.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p09_bc_315 · Extract Method (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Comportamento): 0,990&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,99&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p09_bc_315"/>
+  <text x="837.2" y="246.0" text-anchor="middle" class="ic-pt">p06,p09</text>
+  <line x1="174.8" y1="286" x2="514.8" y2="286" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="174.8" y1="281" x2="174.8" y2="291" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="514.8" y1="281" x2="514.8" y2="291" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <rect x="215.6" y="278.5" width="285.6" height="15" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" opacity="0.85" data-tip="GPT Decisions · Refatoração Válida (5)&#10;Mín: 0,01 · Q1: 0,07 · Mediana: 0,08 · Q3: 0,49 · Máx: 0,51"/>
+  <line x1="222.4" y1="277.5" x2="222.4" y2="294.5" stroke="#2563eb" stroke-width="2.4" data-tip="GPT Decisions · Refatoração Válida (5)&#10;Mín: 0,01 · Q1: 0,07 · Mediana: 0,08 · Q3: 0,49 · Máx: 0,51"/>
+  <circle cx="174.8" cy="286.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p11_ok_11 · Move Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Comportamento): 0,010&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,01&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p11_ok_11"/>
+  <text x="174.8" y="306.0" text-anchor="middle" class="ic-pt">p11</text>
+  <circle cx="215.6" cy="284.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p12_ok_21 · Pull Up Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Comportamento): 0,070&#10;P1 Compilação: 0,77 · P2 Comportamento: 0,07&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p12_ok_21"/>
+  <circle cx="222.4" cy="287.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p14_ok_6 · Encapsulate Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Comportamento): 0,080&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,08&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p14_ok_6"/>
+  <text x="219.0" y="306.0" text-anchor="middle" class="ic-pt">p12,p14</text>
+  <circle cx="501.2" cy="284.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p13_ok_31 · Push Down Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Comportamento): 0,490&#10;P1 Compilação: 0,55 · P2 Comportamento: 0,49&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p13_ok_31"/>
+  <circle cx="514.8" cy="287.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p15_ok_26 · Push Down Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Comportamento): 0,510&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,51&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p15_ok_26"/>
+  <text x="508.0" y="306.0" text-anchor="middle" class="ic-pt">p13,p15</text>
+  <line x1="28" y1="329" x2="848" y2="329" stroke="#f1f5f9" stroke-width="1.5"/>
+  <rect x="484.2" y="348" width="47.6" height="76" rx="4" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2" data-tip="Tev1 4B · Faixa de separação&#10;Intervalo: 0,47 a 0,54&#10;corte ~0,50 → 9/10"/>
+  <text x="508.0" y="335" text-anchor="middle" class="ic-bandtxt">corte ~0,50 → 9/10</text>
+  <text x="152" y="382" text-anchor="end" class="ic-model">Tev1 4B</text>
+  <text x="152" y="399" text-anchor="end" class="ic-msub">Local / Ollama</text>
+  <line x1="435.8" y1="372" x2="587.5" y2="372" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="435.8" y1="367" x2="435.8" y2="377" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="587.5" y1="367" x2="587.5" y2="377" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <rect x="533.4" y="364.5" width="34.7" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="0.85" data-tip="Tev1 4B · Mudança de Comportamento (5)&#10;Mín: 0,39 · Q1: 0,54 · Mediana: 0,55 · Q3: 0,59 · Máx: 0,62"/>
+  <line x1="544.6" y1="363.5" x2="544.6" y2="380.5" stroke="#dc2626" stroke-width="2.4" data-tip="Tev1 4B · Mudança de Comportamento (5)&#10;Mín: 0,39 · Q1: 0,54 · Mediana: 0,55 · Q3: 0,59 · Máx: 0,62"/>
+  <circle cx="435.8" cy="372.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p10_bc_4 · Encapsulate Field (NetBeans)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Comportamento): 0,394&#10;P1 Compilação: 0,66 · P2 Comportamento: 0,39&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p10_bc_4"/>
+  <text x="435.8" y="360.0" text-anchor="middle" class="ic-pt">p10</text>
+  <circle cx="533.4" cy="370.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p09_bc_315 · Extract Method (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Comportamento): 0,537&#10;P1 Compilação: 0,63 · P2 Comportamento: 0,54&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p09_bc_315"/>
+  <circle cx="544.6" cy="373.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p08_bc_72 · Change Method Signature (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Comportamento): 0,554&#10;P1 Compilação: 0,84 · P2 Comportamento: 0,55&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p08_bc_72"/>
+  <text x="539.0" y="360.0" text-anchor="middle" class="ic-pt">p09,p08</text>
+  <circle cx="568.1" cy="370.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p07_bc_10 · Pull Up Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Comportamento): 0,588&#10;P1 Compilação: 0,68 · P2 Comportamento: 0,59&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p07_bc_10"/>
+  <circle cx="587.5" cy="373.5" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p06_bc_12 · Push Down Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Comportamento): 0,617&#10;P1 Compilação: 0,57 · P2 Comportamento: 0,62&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p06_bc_12"/>
+  <text x="577.8" y="349.0" text-anchor="middle" class="ic-pt">p07,p06</text>
+  <line x1="298.2" y1="400" x2="483.5" y2="400" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="298.2" y1="395" x2="298.2" y2="405" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="483.5" y1="395" x2="483.5" y2="405" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <rect x="432.5" y="392.5" width="47.0" height="15" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" opacity="0.85" data-tip="Tev1 4B · Refatoração Válida (5)&#10;Mín: 0,19 · Q1: 0,39 · Mediana: 0,39 · Q3: 0,46 · Máx: 0,46"/>
+  <line x1="436.6" y1="391.5" x2="436.6" y2="408.5" stroke="#2563eb" stroke-width="2.4" data-tip="Tev1 4B · Refatoração Válida (5)&#10;Mín: 0,19 · Q1: 0,39 · Mediana: 0,39 · Q3: 0,46 · Máx: 0,46"/>
+  <circle cx="298.2" cy="400.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p14_ok_6 · Encapsulate Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Comportamento): 0,192&#10;P1 Compilação: 0,54 · P2 Comportamento: 0,19&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p14_ok_6"/>
+  <text x="298.2" y="420.0" text-anchor="middle" class="ic-pt">p14</text>
+  <circle cx="432.5" cy="398.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p12_ok_21 · Pull Up Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Comportamento): 0,389&#10;P1 Compilação: 0,70 · P2 Comportamento: 0,39&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p12_ok_21"/>
+  <circle cx="436.6" cy="401.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p15_ok_26 · Push Down Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Comportamento): 0,395&#10;P1 Compilação: 0,57 · P2 Comportamento: 0,39&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p15_ok_26"/>
+  <text x="434.5" y="420.0" text-anchor="middle" class="ic-pt">p12,p15</text>
+  <circle cx="479.5" cy="398.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p11_ok_11 · Move Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Comportamento): 0,458&#10;P1 Compilação: 0,75 · P2 Comportamento: 0,46&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p11_ok_11"/>
+  <circle cx="483.5" cy="401.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p13_ok_31 · Push Down Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Comportamento): 0,464&#10;P1 Compilação: 0,67 · P2 Comportamento: 0,46&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p13_ok_31"/>
+  <text x="481.5" y="431.0" text-anchor="middle" class="ic-pt">p11,p13</text>
+</svg>
         <figcaption>Figura 2: Distribuição dos escores na pergunta de mudança de comportamento (10 casos compiláveis). O gráfico mostra o corredor limpo do Jev 1.13 entre 0,28 e 0,39 (onde um corte em ~0,33 acerta 9/10) e a separação do Tev1 4B perto de 0,50.</figcaption>
       </figure>
 
       <figure class="media-card">
-        <img src="media/grafico-distribuicao-compilacao.svg" alt="Boxplot e pontos individuais da distribuição de escores na pergunta de compilação nos 15 casos">
+        <svg class="interactive-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 485" role="img" aria-label="Distribuição dos escores: Pergunta de Compilação (todos os 15 casos)">
+  <rect width="900" height="485" fill="#ffffff" rx="8"/>
+  <text x="28" y="28" class="ic-title">Distribuição dos escores: Pergunta de Compilação (todos os 15 casos)</text>
+  <text x="28" y="46" class="ic-sub">Explica por que o GPT Decisions separa 100% (AUROC 1,00) e por que o Tev1 4B marca tudo acima de 0,50 sozinho</text>
+  <circle cx="34" cy="68" r="5.5" fill="#dc2626"/>
+  <text x="46" y="72" class="ic-sub">Erro de Compilação (5)</text>
+  <circle cx="290" cy="68" r="5.5" fill="#2563eb"/>
+  <text x="302" y="72" class="ic-sub">Compilam normalmente (10)</text>
+  <line x1="518" y1="68" x2="542" y2="68" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="548" y="72" class="ic-sub">Corte fixo (0,50)</text>
+  <rect x="678" y="61" width="14" height="13" rx="2" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1"/>
+  <text x="698" y="72" class="ic-sub">Faixa de separação</text>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="168.0" y1="100" x2="168.0" y2="444" stroke="#cbd5e1"/>
+    <line x1="236.0" y1="100" x2="236.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="304.0" y1="100" x2="304.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="372.0" y1="100" x2="372.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="440.0" y1="100" x2="440.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="508.0" y1="100" x2="508.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="576.0" y1="100" x2="576.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="644.0" y1="100" x2="644.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="712.0" y1="100" x2="712.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="780.0" y1="100" x2="780.0" y2="444" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+    <line x1="848.0" y1="100" x2="848.0" y2="444" stroke="#cbd5e1"/>
+  </g>
+  <g class="ic-axis" text-anchor="middle">
+    <text x="168.0" y="462">0.0</text>
+    <text x="236.0" y="462">0.1</text>
+    <text x="304.0" y="462">0.2</text>
+    <text x="372.0" y="462">0.3</text>
+    <text x="440.0" y="462">0.4</text>
+    <text x="508.0" y="462">0.5</text>
+    <text x="576.0" y="462">0.6</text>
+    <text x="644.0" y="462">0.7</text>
+    <text x="712.0" y="462">0.8</text>
+    <text x="780.0" y="462">0.9</text>
+    <text x="848.0" y="462">1.0</text>
+  </g>
+  <line x1="508.0" y1="96" x2="508.0" y2="448" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="508.0" y="92" text-anchor="middle" class="ic-cut">0,50</text>
+  <rect x="494.4" y="120" width="272.0" height="76" rx="4" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2" data-tip="Jev 1.13 · Faixa de separação&#10;Intervalo: 0,48 a 0,88&#10;corte ~0,65 → 14/15"/>
+  <text x="630.4" y="114" text-anchor="middle" class="ic-bandtxt">corte ~0,65 → 14/15</text>
+  <text x="152" y="154" text-anchor="end" class="ic-model">Jev 1.13</text>
+  <text x="152" y="171" text-anchor="end" class="ic-msub">TypeSafe</text>
+  <line x1="372.0" y1="144" x2="820.8" y2="144" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="372.0" y1="139" x2="372.0" y2="149" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="820.8" y1="139" x2="820.8" y2="149" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <rect x="766.4" y="136.5" width="27.2" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="0.85" data-tip="Jev 1.13 · Erro de Compilação (5)&#10;Mín: 0,30 · Q1: 0,88 · Mediana: 0,92 · Q3: 0,92 · Máx: 0,96"/>
+  <line x1="793.6" y1="135.5" x2="793.6" y2="152.5" stroke="#dc2626" stroke-width="2.4" data-tip="Jev 1.13 · Erro de Compilação (5)&#10;Mín: 0,30 · Q1: 0,88 · Mediana: 0,92 · Q3: 0,92 · Máx: 0,96"/>
+  <circle cx="372.0" cy="144.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p04_ce_130 · Inline Method (IntelliJ)&#10;Classe real: Erro de Compilação&#10;Jev 1.13 (Compilação): 0,300&#10;P1 Compilação: 0,30 · P2 Comportamento: 0,29&#10;Errou no corte 0,50 (Falso Negativo)" data-href="casos.html#p04_ce_130"/>
+  <text x="372.0" y="132.0" text-anchor="middle" class="ic-pt">p04</text>
+  <circle cx="766.4" cy="141.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p05_ce_9 · Push Down Field (NetBeans)&#10;Classe real: Erro de Compilação&#10;Jev 1.13 (Compilação): 0,880&#10;P1 Compilação: 0,88 · P2 Comportamento: 0,63&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p05_ce_9"/>
+  <circle cx="793.6" cy="144.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p01_ce_7 · Move Method (Eclipse)&#10;Classe real: Erro de Compilação&#10;Jev 1.13 (Compilação): 0,920&#10;P1 Compilação: 0,92 · P2 Comportamento: 0,58&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p01_ce_7"/>
+  <circle cx="793.6" cy="147.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p02_ce_11 · Pull Up Method (Eclipse)&#10;Classe real: Erro de Compilação&#10;Jev 1.13 (Compilação): 0,920&#10;P1 Compilação: 0,92 · P2 Comportamento: 0,30&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p02_ce_11"/>
+  <text x="784.5" y="132.0" text-anchor="middle" class="ic-pt">p05,p01,p02</text>
+  <circle cx="820.8" cy="144.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p03_ce_74 · Extract Method (IntelliJ)&#10;Classe real: Erro de Compilação&#10;Jev 1.13 (Compilação): 0,960&#10;P1 Compilação: 0,96 · P2 Comportamento: 0,52&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p03_ce_74"/>
+  <text x="820.8" y="121.0" text-anchor="middle" class="ic-pt">p03</text>
+  <line x1="229.2" y1="172" x2="494.4" y2="172" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="229.2" y1="167" x2="229.2" y2="177" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="494.4" y1="167" x2="494.4" y2="177" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <rect x="242.8" y="164.5" width="224.4" height="15" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" opacity="0.85" data-tip="Jev 1.13 · Compilam normalmente (10)&#10;Mín: 0,09 · Q1: 0,11 · Mediana: 0,17 · Q3: 0,44 · Máx: 0,48"/>
+  <line x1="283.6" y1="163.5" x2="283.6" y2="180.5" stroke="#2563eb" stroke-width="2.4" data-tip="Jev 1.13 · Compilam normalmente (10)&#10;Mín: 0,09 · Q1: 0,11 · Mediana: 0,17 · Q3: 0,44 · Máx: 0,48"/>
+  <circle cx="229.2" cy="166.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p07_bc_10 · Pull Up Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Compilação): 0,090&#10;P1 Compilação: 0,09 · P2 Comportamento: 0,23&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p07_bc_10"/>
+  <circle cx="242.8" cy="169.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p08_bc_72 · Change Method Signature (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Compilação): 0,110&#10;P1 Compilação: 0,11 · P2 Comportamento: 0,39&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p08_bc_72"/>
+  <circle cx="242.8" cy="172.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p14_ok_6 · Encapsulate Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Compilação): 0,110&#10;P1 Compilação: 0,11 · P2 Comportamento: 0,17&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p14_ok_6"/>
+  <circle cx="256.4" cy="175.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p06_bc_12 · Push Down Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Compilação): 0,130&#10;P1 Compilação: 0,13 · P2 Comportamento: 0,41&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p06_bc_12"/>
+  <circle cx="263.2" cy="178.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p15_ok_26 · Push Down Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Compilação): 0,140&#10;P1 Compilação: 0,14 · P2 Comportamento: 0,28&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p15_ok_26"/>
+  <text x="246.9" y="192.0" text-anchor="middle" class="ic-pt">5 casos</text>
+  <circle cx="304.0" cy="172.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p09_bc_315 · Extract Method (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Compilação): 0,200&#10;P1 Compilação: 0,20 · P2 Comportamento: 0,56&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p09_bc_315"/>
+  <text x="304.0" y="192.0" text-anchor="middle" class="ic-pt">p09</text>
+  <circle cx="385.6" cy="172.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p11_ok_11 · Move Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Compilação): 0,320&#10;P1 Compilação: 0,32 · P2 Comportamento: 0,18&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p11_ok_11"/>
+  <text x="385.6" y="192.0" text-anchor="middle" class="ic-pt">p11</text>
+  <circle cx="467.2" cy="169.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p13_ok_31 · Push Down Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Compilação): 0,440&#10;P1 Compilação: 0,44 · P2 Comportamento: 0,20&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p13_ok_31"/>
+  <circle cx="474.0" cy="172.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p12_ok_21 · Pull Up Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Jev 1.13 (Compilação): 0,450&#10;P1 Compilação: 0,45 · P2 Comportamento: 0,18&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p12_ok_21"/>
+  <circle cx="494.4" cy="175.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p10_bc_4 · Encapsulate Field (NetBeans)&#10;Classe real: Mudança de Comportamento&#10;Jev 1.13 (Compilação): 0,480&#10;P1 Compilação: 0,48 · P2 Comportamento: 0,47&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p10_bc_4"/>
+  <text x="478.5" y="192.0" text-anchor="middle" class="ic-pt">p13,p12,p10</text>
+  <line x1="28" y1="215" x2="848" y2="215" stroke="#f1f5f9" stroke-width="1.5"/>
+  <rect x="691.6" y="234" width="149.6" height="76" rx="4" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1" stroke-dasharray="3,2" data-tip="GPT Decisions · Faixa de separação&#10;Intervalo: 0,77 a 0,99&#10;corte ~0,85 → 15/15"/>
+  <text x="766.4" y="228" text-anchor="middle" class="ic-bandtxt">corte ~0,85 → 15/15</text>
+  <text x="152" y="268" text-anchor="end" class="ic-model">GPT Decisions</text>
+  <text x="152" y="285" text-anchor="end" class="ic-msub">OpenAI</text>
+  <line x1="848.0" y1="258" x2="848.0" y2="258" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="848.0" y1="253" x2="848.0" y2="263" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="848.0" y1="253" x2="848.0" y2="263" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <rect x="846.0" y="250.5" width="4.0" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="0.85" data-tip="GPT Decisions · Erro de Compilação (5)&#10;Mín: 1,00 · Q1: 1,00 · Mediana: 1,00 · Q3: 1,00 · Máx: 1,00"/>
+  <line x1="848.0" y1="249.5" x2="848.0" y2="266.5" stroke="#dc2626" stroke-width="2.4" data-tip="GPT Decisions · Erro de Compilação (5)&#10;Mín: 1,00 · Q1: 1,00 · Mediana: 1,00 · Q3: 1,00 · Máx: 1,00"/>
+  <circle cx="848.0" cy="249.6" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p01_ce_7 · Move Method (Eclipse)&#10;Classe real: Erro de Compilação&#10;GPT Decisions (Compilação): 1,000&#10;P1 Compilação: 1,00 · P2 Comportamento: 0,64&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p01_ce_7"/>
+  <circle cx="848.0" cy="253.8" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p02_ce_11 · Pull Up Method (Eclipse)&#10;Classe real: Erro de Compilação&#10;GPT Decisions (Compilação): 1,000&#10;P1 Compilação: 1,00 · P2 Comportamento: 0,75&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p02_ce_11"/>
+  <circle cx="848.0" cy="258.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p03_ce_74 · Extract Method (IntelliJ)&#10;Classe real: Erro de Compilação&#10;GPT Decisions (Compilação): 1,000&#10;P1 Compilação: 1,00 · P2 Comportamento: 0,29&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p03_ce_74"/>
+  <circle cx="848.0" cy="262.2" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p04_ce_130 · Inline Method (IntelliJ)&#10;Classe real: Erro de Compilação&#10;GPT Decisions (Compilação): 1,000&#10;P1 Compilação: 1,00 · P2 Comportamento: 0,55&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p04_ce_130"/>
+  <circle cx="848.0" cy="266.4" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p05_ce_9 · Push Down Field (NetBeans)&#10;Classe real: Erro de Compilação&#10;GPT Decisions (Compilação): 1,000&#10;P1 Compilação: 1,00 · P2 Comportamento: 0,80&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p05_ce_9"/>
+  <text x="824.2" y="246.0" text-anchor="middle" class="ic-pt">p01–p05 (5)</text>
+  <line x1="168.0" y1="286" x2="691.6" y2="286" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="168.0" y1="281" x2="168.0" y2="291" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="691.6" y1="281" x2="691.6" y2="291" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <rect x="166.0" y="278.5" width="4.0" height="15" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" opacity="0.85" data-tip="GPT Decisions · Compilam normalmente (10)&#10;Mín: 0,00 · Q1: 0,00 · Mediana: 0,00 · Q3: 0,00 · Máx: 0,77"/>
+  <line x1="168.0" y1="277.5" x2="168.0" y2="294.5" stroke="#2563eb" stroke-width="2.4" data-tip="GPT Decisions · Compilam normalmente (10)&#10;Mín: 0,00 · Q1: 0,00 · Mediana: 0,00 · Q3: 0,00 · Máx: 0,77"/>
+  <circle cx="168.0" cy="274.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p06_bc_12 · Push Down Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,98&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p06_bc_12"/>
+  <circle cx="168.0" cy="275.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p07_bc_10 · Pull Up Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,80&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p07_bc_10"/>
+  <circle cx="168.0" cy="279.7" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p08_bc_72 · Change Method Signature (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,05&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p08_bc_72"/>
+  <circle cx="168.0" cy="283.9" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p09_bc_315 · Extract Method (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,99&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p09_bc_315"/>
+  <circle cx="168.0" cy="288.1" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p10_bc_4 · Encapsulate Field (NetBeans)&#10;Classe real: Mudança de Comportamento&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,44&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p10_bc_4"/>
+  <circle cx="168.0" cy="292.3" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p11_ok_11 · Move Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,01&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p11_ok_11"/>
+  <circle cx="168.0" cy="296.5" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p14_ok_6 · Encapsulate Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,08&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p14_ok_6"/>
+  <circle cx="168.0" cy="298.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p15_ok_26 · Push Down Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Compilação): 0,000&#10;P1 Compilação: 0,00 · P2 Comportamento: 0,51&#10;Acertou no corte 0,50 (Verdadeiro Negativo)" data-href="casos.html#p15_ok_26"/>
+  <text x="186.8" y="306.0" text-anchor="middle" class="ic-pt">8 casos</text>
+  <circle cx="542.0" cy="286.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p13_ok_31 · Push Down Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Compilação): 0,550&#10;P1 Compilação: 0,55 · P2 Comportamento: 0,49&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p13_ok_31"/>
+  <text x="542.0" y="306.0" text-anchor="middle" class="ic-pt">p13</text>
+  <circle cx="691.6" cy="286.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p12_ok_21 · Pull Up Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;GPT Decisions (Compilação): 0,770&#10;P1 Compilação: 0,77 · P2 Comportamento: 0,07&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p12_ok_21"/>
+  <text x="691.6" y="306.0" text-anchor="middle" class="ic-pt">p12</text>
+  <line x1="28" y1="329" x2="848" y2="329" stroke="#f1f5f9" stroke-width="1.5"/>
+  <text x="152" y="382" text-anchor="end" class="ic-model">Tev1 4B</text>
+  <text x="152" y="399" text-anchor="end" class="ic-msub">Local / Ollama</text>
+  <line x1="662.8" y1="372" x2="787.4" y2="372" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="662.8" y1="367" x2="662.8" y2="377" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <line x1="787.4" y1="367" x2="787.4" y2="377" stroke="#dc2626" stroke-width="1.6" opacity="0.65"/>
+  <rect x="716.0" y="364.5" width="24.0" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="0.85" data-tip="Tev1 4B · Erro de Compilação (5)&#10;Mín: 0,73 · Q1: 0,81 · Mediana: 0,82 · Q3: 0,84 · Máx: 0,91"/>
+  <line x1="722.8" y1="363.5" x2="722.8" y2="380.5" stroke="#dc2626" stroke-width="2.4" data-tip="Tev1 4B · Erro de Compilação (5)&#10;Mín: 0,73 · Q1: 0,81 · Mediana: 0,82 · Q3: 0,84 · Máx: 0,91"/>
+  <circle cx="662.8" cy="372.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p02_ce_11 · Pull Up Method (Eclipse)&#10;Classe real: Erro de Compilação&#10;Tev1 4B (Compilação): 0,728&#10;P1 Compilação: 0,73 · P2 Comportamento: 0,45&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p02_ce_11"/>
+  <text x="662.8" y="360.0" text-anchor="middle" class="ic-pt">p02</text>
+  <circle cx="716.0" cy="369.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p03_ce_74 · Extract Method (IntelliJ)&#10;Classe real: Erro de Compilação&#10;Tev1 4B (Compilação): 0,806&#10;P1 Compilação: 0,81 · P2 Comportamento: 0,27&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p03_ce_74"/>
+  <circle cx="722.8" cy="372.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p05_ce_9 · Push Down Field (NetBeans)&#10;Classe real: Erro de Compilação&#10;Tev1 4B (Compilação): 0,816&#10;P1 Compilação: 0,82 · P2 Comportamento: 0,53&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p05_ce_9"/>
+  <circle cx="740.0" cy="375.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p04_ce_130 · Inline Method (IntelliJ)&#10;Classe real: Erro de Compilação&#10;Tev1 4B (Compilação): 0,841&#10;P1 Compilação: 0,84 · P2 Comportamento: 0,51&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p04_ce_130"/>
+  <text x="726.2" y="360.0" text-anchor="middle" class="ic-pt">p03,p05,p04</text>
+  <circle cx="787.4" cy="372.0" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="p01_ce_7 · Move Method (Eclipse)&#10;Classe real: Erro de Compilação&#10;Tev1 4B (Compilação): 0,911&#10;P1 Compilação: 0,91 · P2 Comportamento: 0,57&#10;Acertou no corte 0,50 (Verdadeiro Positivo)" data-href="casos.html#p01_ce_7"/>
+  <text x="787.4" y="360.0" text-anchor="middle" class="ic-pt">p01</text>
+  <line x1="532.8" y1="400" x2="740.6" y2="400" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="532.8" y1="395" x2="532.8" y2="405" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <line x1="740.6" y1="395" x2="740.6" y2="405" stroke="#2563eb" stroke-width="1.6" opacity="0.65"/>
+  <rect x="557.0" y="392.5" width="87.1" height="15" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" opacity="0.85" data-tip="Tev1 4B · Compilam normalmente (10)&#10;Mín: 0,54 · Q1: 0,57 · Mediana: 0,66 · Q3: 0,70 · Máx: 0,84"/>
+  <line x1="619.8" y1="391.5" x2="619.8" y2="408.5" stroke="#2563eb" stroke-width="2.4" data-tip="Tev1 4B · Compilam normalmente (10)&#10;Mín: 0,54 · Q1: 0,57 · Mediana: 0,66 · Q3: 0,70 · Máx: 0,84"/>
+  <circle cx="532.8" cy="397.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p14_ok_6 · Encapsulate Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Compilação): 0,536&#10;P1 Compilação: 0,54 · P2 Comportamento: 0,19&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p14_ok_6"/>
+  <circle cx="555.5" cy="400.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p06_bc_12 · Push Down Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Compilação): 0,570&#10;P1 Compilação: 0,57 · P2 Comportamento: 0,62&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p06_bc_12"/>
+  <circle cx="557.0" cy="403.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p15_ok_26 · Push Down Field (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Compilação): 0,572&#10;P1 Compilação: 0,57 · P2 Comportamento: 0,39&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p15_ok_26"/>
+  <text x="548.4" y="420.0" text-anchor="middle" class="ic-pt">p14,p06,p15</text>
+  <circle cx="598.0" cy="394.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p09_bc_315 · Extract Method (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Compilação): 0,632&#10;P1 Compilação: 0,63 · P2 Comportamento: 0,54&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p09_bc_315"/>
+  <circle cx="615.9" cy="397.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p10_bc_4 · Encapsulate Field (NetBeans)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Compilação): 0,659&#10;P1 Compilação: 0,66 · P2 Comportamento: 0,39&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p10_bc_4"/>
+  <circle cx="623.8" cy="400.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p13_ok_31 · Push Down Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Compilação): 0,670&#10;P1 Compilação: 0,67 · P2 Comportamento: 0,46&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p13_ok_31"/>
+  <circle cx="633.4" cy="403.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p07_bc_10 · Pull Up Method (Eclipse)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Compilação): 0,684&#10;P1 Compilação: 0,68 · P2 Comportamento: 0,59&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p07_bc_10"/>
+  <circle cx="644.1" cy="406.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p12_ok_21 · Pull Up Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Compilação): 0,700&#10;P1 Compilação: 0,70 · P2 Comportamento: 0,39&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p12_ok_21"/>
+  <text x="623.0" y="420.0" text-anchor="middle" class="ic-pt">5 casos</text>
+  <circle cx="679.3" cy="400.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p11_ok_11 · Move Method (JDolly/SafeRefactor)&#10;Classe real: Refatoração Válida&#10;Tev1 4B (Compilação): 0,752&#10;P1 Compilação: 0,75 · P2 Comportamento: 0,46&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p11_ok_11"/>
+  <text x="679.3" y="420.0" text-anchor="middle" class="ic-pt">p11</text>
+  <circle cx="740.6" cy="400.0" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="p08_bc_72 · Change Method Signature (IntelliJ)&#10;Classe real: Mudança de Comportamento&#10;Tev1 4B (Compilação): 0,842&#10;P1 Compilação: 0,84 · P2 Comportamento: 0,55&#10;Errou no corte 0,50 (Falso Positivo)" data-href="casos.html#p08_bc_72"/>
+  <text x="740.6" y="420.0" text-anchor="middle" class="ic-pt">p08</text>
+</svg>
         <figcaption>Figura 3: Distribuição dos escores na pergunta de erro de compilação (todos os 15 casos). Fica visível por que o Tev1 4B erra quando roda sozinho (todas as notas acima de 0,50) e por que o GPT Decisions separa 100% com corte perto de 0,85.</figcaption>
       </figure>
 
@@ -244,12 +520,212 @@
       </figure>
 
       <figure class="media-card">
-        <img src="media/grafico-deslocamento-spoon.svg" alt="Deslocamento individual das notas de comportamento entre código base e variante Spoon nos 15 casos">
+        <svg class="interactive-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 505" role="img" aria-label="Deslocamento das notas de comportamento entre código base e variante Spoon">
+  <rect width="920" height="505" fill="#ffffff" rx="8"/>
+  <text x="24" y="28" class="ic-title">Deslocamento das notas sob Spoon: Pergunta de Comportamento (Base ○ → ● Spoon)</text>
+  <text x="24" y="46" class="ic-sub">Mostra o chute original e o novo chute após edição cosmética · linhas vermelhas indicam troca de decisão cruzando 0,50</text>
+  <circle cx="30" cy="68" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="42" y="72" class="ic-sub">Nota base</text>
+  <circle cx="135" cy="68" r="4.5" fill="#2563eb"/>
+  <text x="147" y="72" class="ic-sub">Nota Spoon (manteve decisão)</text>
+  <circle cx="375" cy="68" r="4.5" fill="#dc2626"/>
+  <text x="387" y="72" class="ic-sub">Nota Spoon (cruzou 0,50)</text>
+  <line x1="575" y1="68" x2="599" y2="68" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="606" y="72" class="ic-sub">Corte 0,50</text>
+  <text x="271.0" y="102" text-anchor="middle" class="ic-mhead">Jev 1.13 (TypeSafe)</text>
+  <line x1="165.0" y1="112" x2="165.0" y2="467" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="218.0" y1="112" x2="218.0" y2="467" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="271.0" y1="112" x2="271.0" y2="467" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="324.0" y1="112" x2="324.0" y2="467" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="377.0" y1="112" x2="377.0" y2="467" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="165.0" y="483" text-anchor="middle" class="ic-axis">0,0</text>
+  <text x="271.0" y="483" text-anchor="middle" class="ic-axis">0,5</text>
+  <text x="377.0" y="483" text-anchor="middle" class="ic-axis">1,0</text>
+  <text x="521.0" y="102" text-anchor="middle" class="ic-mhead">GPT Decisions (OpenAI)</text>
+  <line x1="415.0" y1="112" x2="415.0" y2="467" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="468.0" y1="112" x2="468.0" y2="467" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="521.0" y1="112" x2="521.0" y2="467" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="574.0" y1="112" x2="574.0" y2="467" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="627.0" y1="112" x2="627.0" y2="467" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="415.0" y="483" text-anchor="middle" class="ic-axis">0,0</text>
+  <text x="521.0" y="483" text-anchor="middle" class="ic-axis">0,5</text>
+  <text x="627.0" y="483" text-anchor="middle" class="ic-axis">1,0</text>
+  <text x="771.0" y="102" text-anchor="middle" class="ic-mhead">Tev1 4B (Local)</text>
+  <line x1="665.0" y1="112" x2="665.0" y2="467" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="718.0" y1="112" x2="718.0" y2="467" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="771.0" y1="112" x2="771.0" y2="467" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="824.0" y1="112" x2="824.0" y2="467" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="877.0" y1="112" x2="877.0" y2="467" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="665.0" y="483" text-anchor="middle" class="ic-axis">0,0</text>
+  <text x="771.0" y="483" text-anchor="middle" class="ic-axis">0,5</text>
+  <text x="877.0" y="483" text-anchor="middle" class="ic-axis">1,0</text>
+  <text x="26" y="130" class="ic-cid" data-tip="p01_ce_7 · Move Method (Eclipse)&#10;Classe: Erro de Compilação&#10;Operador Spoon: LocalVariableDeclarationProcessor" data-href="casos.html#p01_ce_7">p01_ce_7</text>
+  <text x="148" y="130" text-anchor="end" class="ic-cls" fill="#64748b">CE</text>
+  <g data-tip="p01_ce_7 · Move Method (Erro de Compilação)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,580 → 0,670 (Δ = +0,090)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p01_ce_7"><rect x="282.0" y="118" width="31.1" height="16" fill="transparent"/><line x1="288.0" y1="126" x2="307.0" y2="126" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="288.0" cy="126" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="307.0" cy="126" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p01_ce_7 · Move Method (Erro de Compilação)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,640 → 0,920 (Δ = +0,280)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p01_ce_7"><rect x="544.7" y="118" width="71.4" height="16" fill="transparent"/><line x1="550.7" y1="126" x2="610.0" y2="126" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="550.7" cy="126" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="610.0" cy="126" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p01_ce_7 · Move Method (Erro de Compilação)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,573 → 0,572 (Δ = -0,001)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p01_ce_7"><rect x="780.3" y="118" width="12.1" height="16" fill="transparent"/><line x1="786.5" y1="126" x2="786.3" y2="126" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="786.5" cy="126" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="786.3" cy="126" r="4.2" fill="#2563eb"/></g>
+  <rect x="24" y="139" width="866" height="23" fill="#f8fafc"/>
+  <text x="26" y="153" class="ic-cid" data-tip="p02_ce_11 · Pull Up Method (Eclipse)&#10;Classe: Erro de Compilação&#10;Operador Spoon: TopLevelClassProcessor" data-href="casos.html#p02_ce_11">p02_ce_11</text>
+  <text x="148" y="153" text-anchor="end" class="ic-cls" fill="#64748b">CE</text>
+  <g data-tip="p02_ce_11 · Pull Up Method (Erro de Compilação)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,300 → 0,360 (Δ = +0,060)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p02_ce_11"><rect x="222.6" y="141" width="24.7" height="16" fill="transparent"/><line x1="228.6" y1="149" x2="241.3" y2="149" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="228.6" cy="149" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="241.3" cy="149" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p02_ce_11 · Pull Up Method (Erro de Compilação)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,750 → 0,250 (Δ = -0,500)&#10;Spoon: TopLevelClassProcessor&#10;Trocou de extremo a extremo" data-href="casos.html#p02_ce_11"><rect x="462.0" y="141" width="118.0" height="16" fill="transparent"/><line x1="574.0" y1="149" x2="468.0" y2="149" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="574.0" cy="149" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="468.0" cy="149" r="4.2" fill="#dc2626"/></g>
+  <g data-tip="p02_ce_11 · Pull Up Method (Erro de Compilação)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,447 → 0,467 (Δ = +0,020)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p02_ce_11"><rect x="753.8" y="141" width="16.3" height="16" fill="transparent"/><line x1="759.8" y1="149" x2="764.0" y2="149" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="759.8" cy="149" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="764.0" cy="149" r="4.2" fill="#2563eb"/></g>
+  <text x="26" y="176" class="ic-cid" data-tip="p03_ce_74 · Extract Method (IntelliJ)&#10;Classe: Erro de Compilação&#10;Operador Spoon: InnerClassProcessor" data-href="casos.html#p03_ce_74">p03_ce_74</text>
+  <text x="148" y="176" text-anchor="end" class="ic-cls" fill="#64748b">CE</text>
+  <g data-tip="p03_ce_74 · Extract Method (Erro de Compilação)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,520 → 0,300 (Δ = -0,220)&#10;Spoon: InnerClassProcessor&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p03_ce_74"><rect x="222.6" y="164" width="58.6" height="16" fill="transparent"/><line x1="275.2" y1="172" x2="228.6" y2="172" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="275.2" cy="172" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="228.6" cy="172" r="4.2" fill="#dc2626"/></g>
+  <g data-tip="p03_ce_74 · Extract Method (Erro de Compilação)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,290 → 0,860 (Δ = +0,570)&#10;Spoon: InnerClassProcessor&#10;Trocou de extremo a extremo" data-href="casos.html#p03_ce_74"><rect x="470.5" y="164" width="132.8" height="16" fill="transparent"/><line x1="476.5" y1="172" x2="597.3" y2="172" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="476.5" cy="172" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="597.3" cy="172" r="4.2" fill="#dc2626"/></g>
+  <g data-tip="p03_ce_74 · Extract Method (Erro de Compilação)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,272 → 0,275 (Δ = +0,004)&#10;Spoon: InnerClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p03_ce_74"><rect x="716.6" y="164" width="12.8" height="16" fill="transparent"/><line x1="722.6" y1="172" x2="723.3" y2="172" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="722.6" cy="172" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="723.3" cy="172" r="4.2" fill="#2563eb"/></g>
+  <rect x="24" y="185" width="866" height="23" fill="#f8fafc"/>
+  <text x="26" y="199" class="ic-cid" data-tip="p04_ce_130 · Inline Method (IntelliJ)&#10;Classe: Erro de Compilação&#10;Operador Spoon: TopLevelClassProcessor" data-href="casos.html#p04_ce_130">p04_ce_130</text>
+  <text x="148" y="199" text-anchor="end" class="ic-cls" fill="#64748b">CE</text>
+  <g data-tip="p04_ce_130 · Inline Method (Erro de Compilação)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,290 → 0,320 (Δ = +0,030)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p04_ce_130"><rect x="220.5" y="187" width="18.4" height="16" fill="transparent"/><line x1="226.5" y1="195" x2="232.8" y2="195" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="226.5" cy="195" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="232.8" cy="195" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p04_ce_130 · Inline Method (Erro de Compilação)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,550 → 0,700 (Δ = +0,150)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p04_ce_130"><rect x="525.6" y="187" width="43.8" height="16" fill="transparent"/><line x1="531.6" y1="195" x2="563.4" y2="195" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="531.6" cy="195" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="563.4" cy="195" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p04_ce_130 · Inline Method (Erro de Compilação)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,509 → 0,350 (Δ = -0,159)&#10;Spoon: TopLevelClassProcessor&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p04_ce_130"><rect x="733.2" y="187" width="45.6" height="16" fill="transparent"/><line x1="772.8" y1="195" x2="739.2" y2="195" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="772.8" cy="195" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="739.2" cy="195" r="4.2" fill="#dc2626"/></g>
+  <text x="26" y="222" class="ic-cid" data-tip="p05_ce_9 · Push Down Field (NetBeans)&#10;Classe: Erro de Compilação&#10;Operador Spoon: TopLevelClassProcessor" data-href="casos.html#p05_ce_9">p05_ce_9</text>
+  <text x="148" y="222" text-anchor="end" class="ic-cls" fill="#64748b">CE</text>
+  <g data-tip="p05_ce_9 · Push Down Field (Erro de Compilação)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,630 → 0,270 (Δ = -0,360)&#10;Spoon: TopLevelClassProcessor&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p05_ce_9"><rect x="216.2" y="210" width="88.3" height="16" fill="transparent"/><line x1="298.6" y1="218" x2="222.2" y2="218" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="298.6" cy="218" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="222.2" cy="218" r="4.2" fill="#dc2626"/></g>
+  <g data-tip="p05_ce_9 · Push Down Field (Erro de Compilação)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,800 → 0,810 (Δ = +0,010)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p05_ce_9"><rect x="578.6" y="210" width="14.1" height="16" fill="transparent"/><line x1="584.6" y1="218" x2="586.7" y2="218" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="584.6" cy="218" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="586.7" cy="218" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p05_ce_9 · Push Down Field (Erro de Compilação)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,525 → 0,189 (Δ = -0,336)&#10;Spoon: TopLevelClassProcessor&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p05_ce_9"><rect x="699.1" y="210" width="83.3" height="16" fill="transparent"/><line x1="776.4" y1="218" x2="705.1" y2="218" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="776.4" cy="218" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="705.1" cy="218" r="4.2" fill="#dc2626"/></g>
+  <line x1="24" y1="229" x2="890" y2="229" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="245" class="ic-cid" data-tip="p06_bc_12 · Push Down Method (Eclipse)&#10;Classe: Mudança de Comportamento&#10;Operador Spoon: LocalVariableDeclarationProcessor" data-href="casos.html#p06_bc_12">p06_bc_12</text>
+  <text x="148" y="245" text-anchor="end" class="ic-cls" fill="#dc2626">BC</text>
+  <g data-tip="p06_bc_12 · Push Down Method (Mudança de Comportamento)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,410 → 0,310 (Δ = -0,100)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p06_bc_12"><rect x="224.7" y="233" width="33.2" height="16" fill="transparent"/><line x1="251.9" y1="241" x2="230.7" y2="241" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="251.9" cy="241" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="230.7" cy="241" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p06_bc_12 · Push Down Method (Mudança de Comportamento)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,980 → 0,810 (Δ = -0,170)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p06_bc_12"><rect x="580.7" y="233" width="48.0" height="16" fill="transparent"/><line x1="622.8" y1="241" x2="586.7" y2="241" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="622.8" cy="241" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="586.7" cy="241" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p06_bc_12 · Push Down Method (Mudança de Comportamento)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,617 → 0,601 (Δ = -0,016)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p06_bc_12"><rect x="786.5" y="233" width="15.3" height="16" fill="transparent"/><line x1="795.8" y1="241" x2="792.5" y2="241" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="795.8" cy="241" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="792.5" cy="241" r="4.2" fill="#2563eb"/></g>
+  <text x="26" y="268" class="ic-cid" data-tip="p07_bc_10 · Pull Up Method (Eclipse)&#10;Classe: Mudança de Comportamento&#10;Operador Spoon: InnerClassProcessor" data-href="casos.html#p07_bc_10">p07_bc_10</text>
+  <text x="148" y="268" text-anchor="end" class="ic-cls" fill="#dc2626">BC</text>
+  <g data-tip="p07_bc_10 · Pull Up Method (Mudança de Comportamento)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,230 → 0,190 (Δ = -0,040)&#10;Spoon: InnerClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p07_bc_10"><rect x="199.3" y="256" width="20.5" height="16" fill="transparent"/><line x1="213.8" y1="264" x2="205.3" y2="264" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="213.8" cy="264" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="205.3" cy="264" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p07_bc_10 · Pull Up Method (Mudança de Comportamento)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,800 → 0,920 (Δ = +0,120)&#10;Spoon: InnerClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p07_bc_10"><rect x="578.6" y="256" width="37.4" height="16" fill="transparent"/><line x1="584.6" y1="264" x2="610.0" y2="264" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="584.6" cy="264" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="610.0" cy="264" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p07_bc_10 · Pull Up Method (Mudança de Comportamento)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,588 → 0,611 (Δ = +0,023)&#10;Spoon: InnerClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p07_bc_10"><rect x="783.7" y="256" width="16.8" height="16" fill="transparent"/><line x1="789.7" y1="264" x2="794.6" y2="264" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="789.7" cy="264" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="794.6" cy="264" r="4.2" fill="#2563eb"/></g>
+  <rect x="24" y="277" width="866" height="23" fill="#f8fafc"/>
+  <text x="26" y="291" class="ic-cid" data-tip="p08_bc_72 · Change Method Signature (IntelliJ)&#10;Classe: Mudança de Comportamento&#10;Operador Spoon: AddFieldProcessor" data-href="casos.html#p08_bc_72">p08_bc_72</text>
+  <text x="148" y="291" text-anchor="end" class="ic-cls" fill="#dc2626">BC</text>
+  <g data-tip="p08_bc_72 · Change Method Signature (Mudança de Comportamento)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,390 → 0,360 (Δ = -0,030)&#10;Spoon: AddFieldProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p08_bc_72"><rect x="235.3" y="279" width="18.4" height="16" fill="transparent"/><line x1="247.7" y1="287" x2="241.3" y2="287" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="247.7" cy="287" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="241.3" cy="287" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p08_bc_72 · Change Method Signature (Mudança de Comportamento)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,050 → 0,040 (Δ = -0,010)&#10;Spoon: AddFieldProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p08_bc_72"><rect x="417.5" y="279" width="14.1" height="16" fill="transparent"/><line x1="425.6" y1="287" x2="423.5" y2="287" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="425.6" cy="287" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="423.5" cy="287" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p08_bc_72 · Change Method Signature (Mudança de Comportamento)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,554 → 0,574 (Δ = +0,020)&#10;Spoon: AddFieldProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p08_bc_72"><rect x="776.4" y="279" width="16.3" height="16" fill="transparent"/><line x1="782.4" y1="287" x2="786.7" y2="287" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="782.4" cy="287" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="786.7" cy="287" r="4.2" fill="#2563eb"/></g>
+  <text x="26" y="314" class="ic-cid" data-tip="p09_bc_315 · Extract Method (IntelliJ)&#10;Classe: Mudança de Comportamento&#10;Operador Spoon: LocalVariableDeclarationProcessor" data-href="casos.html#p09_bc_315">p09_bc_315</text>
+  <text x="148" y="314" text-anchor="end" class="ic-cls" fill="#dc2626">BC</text>
+  <g data-tip="p09_bc_315 · Extract Method (Mudança de Comportamento)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,560 → 0,650 (Δ = +0,090)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p09_bc_315"><rect x="277.7" y="302" width="31.1" height="16" fill="transparent"/><line x1="283.7" y1="310" x2="302.8" y2="310" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="283.7" cy="310" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="302.8" cy="310" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p09_bc_315 · Extract Method (Mudança de Comportamento)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,990 → 0,980 (Δ = -0,010)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p09_bc_315"><rect x="616.8" y="302" width="14.1" height="16" fill="transparent"/><line x1="624.9" y1="310" x2="622.8" y2="310" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="624.9" cy="310" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="622.8" cy="310" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p09_bc_315 · Extract Method (Mudança de Comportamento)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,537 → 0,535 (Δ = -0,002)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p09_bc_315"><rect x="772.5" y="302" width="12.4" height="16" fill="transparent"/><line x1="778.9" y1="310" x2="778.5" y2="310" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="778.9" cy="310" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="778.5" cy="310" r="4.2" fill="#2563eb"/></g>
+  <rect x="24" y="323" width="866" height="23" fill="#f8fafc"/>
+  <text x="26" y="337" class="ic-cid" data-tip="p10_bc_4 · Encapsulate Field (NetBeans)&#10;Classe: Mudança de Comportamento&#10;Operador Spoon: AddFieldProcessor" data-href="casos.html#p10_bc_4">p10_bc_4</text>
+  <text x="148" y="337" text-anchor="end" class="ic-cls" fill="#dc2626">BC</text>
+  <g data-tip="p10_bc_4 · Encapsulate Field (Mudança de Comportamento)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,470 → 0,540 (Δ = +0,070)&#10;Spoon: AddFieldProcessor&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p10_bc_4"><rect x="258.6" y="325" width="26.8" height="16" fill="transparent"/><line x1="264.6" y1="333" x2="279.5" y2="333" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="264.6" cy="333" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="279.5" cy="333" r="4.2" fill="#dc2626"/></g>
+  <g data-tip="p10_bc_4 · Encapsulate Field (Mudança de Comportamento)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,440 → 0,920 (Δ = +0,480)&#10;Spoon: AddFieldProcessor&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p10_bc_4"><rect x="502.3" y="325" width="113.8" height="16" fill="transparent"/><line x1="508.3" y1="333" x2="610.0" y2="333" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="508.3" cy="333" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="610.0" cy="333" r="4.2" fill="#dc2626"/></g>
+  <g data-tip="p10_bc_4 · Encapsulate Field (Mudança de Comportamento)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,394 → 0,627 (Δ = +0,234)&#10;Spoon: AddFieldProcessor&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p10_bc_4"><rect x="742.5" y="325" width="61.5" height="16" fill="transparent"/><line x1="748.5" y1="333" x2="798.0" y2="333" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="748.5" cy="333" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="798.0" cy="333" r="4.2" fill="#dc2626"/></g>
+  <line x1="24" y1="344" x2="890" y2="344" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="26" y="360" class="ic-cid" data-tip="p11_ok_11 · Move Method (JDolly/SafeRefactor)&#10;Classe: Refatoração Válida&#10;Operador Spoon: CommentsProcessor" data-href="casos.html#p11_ok_11">p11_ok_11</text>
+  <text x="148" y="360" text-anchor="end" class="ic-cls" fill="#2563eb">OK</text>
+  <g data-tip="p11_ok_11 · Move Method (Refatoração Válida)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,180 → 0,310 (Δ = +0,130)&#10;Spoon: CommentsProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p11_ok_11"><rect x="197.2" y="348" width="39.6" height="16" fill="transparent"/><line x1="203.2" y1="356" x2="230.7" y2="356" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="203.2" cy="356" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="230.7" cy="356" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p11_ok_11 · Move Method (Refatoração Válida)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,010 → 0,410 (Δ = +0,400)&#10;Spoon: CommentsProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p11_ok_11"><rect x="411.1" y="348" width="96.8" height="16" fill="transparent"/><line x1="417.1" y1="356" x2="501.9" y2="356" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="417.1" cy="356" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="501.9" cy="356" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p11_ok_11 · Move Method (Refatoração Válida)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,458 → 0,452 (Δ = -0,006)&#10;Spoon: CommentsProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p11_ok_11"><rect x="754.8" y="348" width="13.3" height="16" fill="transparent"/><line x1="762.1" y1="356" x2="760.8" y2="356" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="762.1" cy="356" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="760.8" cy="356" r="4.2" fill="#2563eb"/></g>
+  <rect x="24" y="369" width="866" height="23" fill="#f8fafc"/>
+  <text x="26" y="383" class="ic-cid" data-tip="p12_ok_21 · Pull Up Method (JDolly/SafeRefactor)&#10;Classe: Refatoração Válida&#10;Operador Spoon: LocalVariableDeclarationProcessor" data-href="casos.html#p12_ok_21">p12_ok_21</text>
+  <text x="148" y="383" text-anchor="end" class="ic-cls" fill="#2563eb">OK</text>
+  <g data-tip="p12_ok_21 · Pull Up Method (Refatoração Válida)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,180 → 0,190 (Δ = +0,010)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p12_ok_21"><rect x="197.2" y="371" width="14.1" height="16" fill="transparent"/><line x1="203.2" y1="379" x2="205.3" y2="379" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="203.2" cy="379" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="205.3" cy="379" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p12_ok_21 · Pull Up Method (Refatoração Válida)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,070 → 0,020 (Δ = -0,050)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p12_ok_21"><rect x="413.2" y="371" width="22.6" height="16" fill="transparent"/><line x1="429.8" y1="379" x2="419.2" y2="379" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="429.8" cy="379" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="419.2" cy="379" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p12_ok_21 · Pull Up Method (Refatoração Válida)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,389 → 0,411 (Δ = +0,022)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p12_ok_21"><rect x="741.5" y="371" width="16.6" height="16" fill="transparent"/><line x1="747.5" y1="379" x2="752.1" y2="379" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="747.5" cy="379" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="752.1" cy="379" r="4.2" fill="#2563eb"/></g>
+  <text x="26" y="406" class="ic-cid" data-tip="p13_ok_31 · Push Down Method (JDolly/SafeRefactor)&#10;Classe: Refatoração Válida&#10;Operador Spoon: TopLevelClassProcessor" data-href="casos.html#p13_ok_31">p13_ok_31</text>
+  <text x="148" y="406" text-anchor="end" class="ic-cls" fill="#2563eb">OK</text>
+  <g data-tip="p13_ok_31 · Push Down Method (Refatoração Válida)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,200 → 0,220 (Δ = +0,020)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p13_ok_31"><rect x="201.4" y="394" width="16.2" height="16" fill="transparent"/><line x1="207.4" y1="402" x2="211.6" y2="402" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="207.4" cy="402" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="211.6" cy="402" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p13_ok_31 · Push Down Method (Refatoração Válida)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,490 → 0,450 (Δ = -0,040)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p13_ok_31"><rect x="504.4" y="394" width="20.5" height="16" fill="transparent"/><line x1="518.9" y1="402" x2="510.4" y2="402" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="518.9" cy="402" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="510.4" cy="402" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p13_ok_31 · Push Down Method (Refatoração Válida)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,464 → 0,452 (Δ = -0,012)&#10;Spoon: TopLevelClassProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p13_ok_31"><rect x="754.9" y="394" width="14.4" height="16" fill="transparent"/><line x1="763.3" y1="402" x2="760.9" y2="402" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="763.3" cy="402" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="760.9" cy="402" r="4.2" fill="#2563eb"/></g>
+  <rect x="24" y="415" width="866" height="23" fill="#f8fafc"/>
+  <text x="26" y="429" class="ic-cid" data-tip="p14_ok_6 · Encapsulate Field (JDolly/SafeRefactor)&#10;Classe: Refatoração Válida&#10;Operador Spoon: LocalVariableDeclarationProcessor" data-href="casos.html#p14_ok_6">p14_ok_6</text>
+  <text x="148" y="429" text-anchor="end" class="ic-cls" fill="#2563eb">OK</text>
+  <g data-tip="p14_ok_6 · Encapsulate Field (Refatoração Válida)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,170 → 0,130 (Δ = -0,040)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p14_ok_6"><rect x="186.6" y="417" width="20.5" height="16" fill="transparent"/><line x1="201.0" y1="425" x2="192.6" y2="425" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="201.0" cy="425" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="192.6" cy="425" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p14_ok_6 · Encapsulate Field (Refatoração Válida)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,080 → 0,130 (Δ = +0,050)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p14_ok_6"><rect x="426.0" y="417" width="22.6" height="16" fill="transparent"/><line x1="432.0" y1="425" x2="442.6" y2="425" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="432.0" cy="425" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="442.6" cy="425" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p14_ok_6 · Encapsulate Field (Refatoração Válida)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,192 → 0,286 (Δ = +0,094)&#10;Spoon: LocalVariableDeclarationProcessor&#10;Manteve o mesmo veredito" data-href="casos.html#p14_ok_6"><rect x="699.6" y="417" width="31.9" height="16" fill="transparent"/><line x1="705.6" y1="425" x2="725.5" y2="425" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="705.6" cy="425" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="725.5" cy="425" r="4.2" fill="#2563eb"/></g>
+  <text x="26" y="452" class="ic-cid" data-tip="p15_ok_26 · Push Down Field (JDolly/SafeRefactor)&#10;Classe: Refatoração Válida&#10;Operador Spoon: JavaImportInjector" data-href="casos.html#p15_ok_26">p15_ok_26</text>
+  <text x="148" y="452" text-anchor="end" class="ic-cls" fill="#2563eb">OK</text>
+  <g data-tip="p15_ok_26 · Push Down Field (Refatoração Válida)&#10;Jev 1.13 (TypeSafe)&#10;Base → Spoon: 0,280 → 0,220 (Δ = -0,060)&#10;Spoon: JavaImportInjector&#10;Manteve o mesmo veredito" data-href="casos.html#p15_ok_26"><rect x="205.6" y="440" width="24.7" height="16" fill="transparent"/><line x1="224.4" y1="448" x2="211.6" y2="448" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="224.4" cy="448" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="211.6" cy="448" r="4.2" fill="#2563eb"/></g>
+  <g data-tip="p15_ok_26 · Push Down Field (Refatoração Válida)&#10;GPT Decisions (OpenAI)&#10;Base → Spoon: 0,510 → 0,040 (Δ = -0,470)&#10;Spoon: JavaImportInjector&#10;Trocou de veredito (cruzou 0,50)" data-href="casos.html#p15_ok_26"><rect x="417.5" y="440" width="111.6" height="16" fill="transparent"/><line x1="523.1" y1="448" x2="423.5" y2="448" stroke="#dc2626" stroke-width="2.6" opacity="0.85"/><circle cx="523.1" cy="448" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/><circle cx="423.5" cy="448" r="4.2" fill="#dc2626"/></g>
+  <g data-tip="p15_ok_26 · Push Down Field (Refatoração Válida)&#10;Tev1 4B (Local)&#10;Base → Spoon: 0,395 → 0,374 (Δ = -0,021)&#10;Spoon: JavaImportInjector&#10;Manteve o mesmo veredito" data-href="casos.html#p15_ok_26"><rect x="738.4" y="440" width="16.4" height="16" fill="transparent"/><line x1="748.7" y1="448" x2="744.4" y2="448" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/><circle cx="748.7" cy="448" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="744.4" cy="448" r="4.2" fill="#2563eb"/></g>
+</svg>
         <figcaption>Figura 5: Deslocamento individual de cada nota (Base ○ → ● Spoon) na pergunta de comportamento (CE = Erro de Compilação · BC = Mudança de Comportamento · OK = Refatoração Válida). Torna visível a magnitude dos saltos do GPT Decisions em p02_ce_11, p03_ce_74, p10_bc_4 e p15_ok_26.</figcaption>
       </figure>
 
       <figure class="media-card">
-        <img src="media/grafico-diffs-reais.svg" alt="Distribuição das notas dos 3 modelos nos 8 diffs reais sem compilação">
+        <svg class="interactive-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="Notas dos 3 modelos nos 8 diffs reais sem compilação">
+  <rect width="900" height="400" fill="#ffffff" rx="8"/>
+  <text x="24" y="28" class="ic-title">Distribuição das notas nos 8 diffs reais sem compilação (maior nota entre P1 e P2)</text>
+  <text x="24" y="46" class="ic-sub">Comparação contra o veredito do GPT-5.4 (Artigo 3) · pontos à direita de 0,50 indicam que o modelo marcou possível bug</text>
+  <circle cx="30" cy="68" r="5" fill="#2563eb"/><text x="42" y="72" class="ic-sub">Jev 1.13</text>
+  <circle cx="132" cy="68" r="5" fill="#dc2626"/><text x="144" y="72" class="ic-sub">GPT Decisions</text>
+  <circle cx="268" cy="68" r="5" fill="#059669"/><text x="280" y="72" class="ic-sub">Tev1 4B (local)</text>
+  <line x1="418" y1="68" x2="440" y2="68" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="448" y="72" class="ic-sub">Corte 0,50 (à direita = marcou bug)</text>
+  <rect x="580.0" y="96" width="280.0" height="276" fill="#fef2f2" opacity="0.65"/>
+  <text x="720.0" y="92" text-anchor="middle" class="ic-tag">Zona de bug (&gt; 0,50)</text>
+  <line x1="300.0" y1="96" x2="300.0" y2="372" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="300.0" y="390" text-anchor="middle" class="ic-axis">0.0</text>
+  <line x1="356.0" y1="96" x2="356.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="356.0" y="390" text-anchor="middle" class="ic-axis">0.1</text>
+  <line x1="412.0" y1="96" x2="412.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="412.0" y="390" text-anchor="middle" class="ic-axis">0.2</text>
+  <line x1="468.0" y1="96" x2="468.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="468.0" y="390" text-anchor="middle" class="ic-axis">0.3</text>
+  <line x1="524.0" y1="96" x2="524.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="524.0" y="390" text-anchor="middle" class="ic-axis">0.4</text>
+  <line x1="580.0" y1="96" x2="580.0" y2="372" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="580.0" y="390" text-anchor="middle" class="ic-axis">0.5</text>
+  <line x1="636.0" y1="96" x2="636.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="636.0" y="390" text-anchor="middle" class="ic-axis">0.6</text>
+  <line x1="692.0" y1="96" x2="692.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="692.0" y="390" text-anchor="middle" class="ic-axis">0.7</text>
+  <line x1="748.0" y1="96" x2="748.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="748.0" y="390" text-anchor="middle" class="ic-axis">0.8</text>
+  <line x1="804.0" y1="96" x2="804.0" y2="372" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="804.0" y="390" text-anchor="middle" class="ic-axis">0.9</text>
+  <line x1="860.0" y1="96" x2="860.0" y2="372" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="860.0" y="390" text-anchor="middle" class="ic-axis">1.0</text>
+  <text x="24" y="104" class="ic-grp">JULGADOS VÁLIDOS (YES) PELO GPT-5.4</text>
+  <text x="24" y="132" class="ic-lbl">#21 · lettuce · Move Method (134L)</text>
+  <line x1="300" y1="128" x2="860" y2="128" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="456.8" cy="124" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #21 · lettuce · Move Method (134L)&#10;Referência GPT-5.4: YES&#10;Jev 1.13 · P1 Compilação: 0,28 · P2 Comportamento: 0,25&#10;Latência: 0,35 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <circle cx="781.6" cy="128" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #21 · lettuce · Move Method (134L)&#10;Referência GPT-5.4: YES&#10;GPT Decisions · P1 Compilação: 0,82 · P2 Comportamento: 0,86&#10;Latência: 0,42 s&#10;Falso positivo (marcou bug em diff válido)"/>
+  <text x="772.6" y="131" text-anchor="end" class="ic-tag">0,86 · falso positivo</text>
+  <circle cx="556.9" cy="132" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #21 · lettuce · Move Method (134L)&#10;Referência GPT-5.4: YES&#10;Tev1 4B (local) · P1 Compilação: 0,46 · P2 Comportamento: 0,43&#10;Latência: 22,86 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <text x="24" y="160" class="ic-lbl">#22 · lettuce · Move Method (69L)</text>
+  <line x1="300" y1="156" x2="860" y2="156" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="428.8" cy="152" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #22 · lettuce · Move Method (69L)&#10;Referência GPT-5.4: YES&#10;Jev 1.13 · P1 Compilação: 0,12 · P2 Comportamento: 0,23&#10;Latência: 0,29 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <circle cx="300.0" cy="156" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #22 · lettuce · Move Method (69L)&#10;Referência GPT-5.4: YES&#10;GPT Decisions · P1 Compilação: 0,00 · P2 Comportamento: 0,00&#10;Latência: 0,41 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <circle cx="413.5" cy="160" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #22 · lettuce · Move Method (69L)&#10;Referência GPT-5.4: YES&#10;Tev1 4B (local) · P1 Compilação: 0,19 · P2 Comportamento: 0,20&#10;Latência: 13,88 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <text x="24" y="188" class="ic-lbl">#23 · spring-boot · Move Method (37L)</text>
+  <line x1="300" y1="184" x2="860" y2="184" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="456.8" cy="180" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #23 · spring-boot · Move Method (37L)&#10;Referência GPT-5.4: YES&#10;Jev 1.13 · P1 Compilação: 0,18 · P2 Comportamento: 0,28&#10;Latência: 0,32 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <circle cx="820.8" cy="184" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #23 · spring-boot · Move Method (37L)&#10;Referência GPT-5.4: YES&#10;GPT Decisions · P1 Compilação: 0,93 · P2 Comportamento: 0,08&#10;Latência: 0,40 s&#10;Falso positivo (marcou bug em diff válido)"/>
+  <text x="811.8" y="187" text-anchor="end" class="ic-tag">0,93 · falso positivo</text>
+  <circle cx="512.8" cy="188" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #23 · spring-boot · Move Method (37L)&#10;Referência GPT-5.4: YES&#10;Tev1 4B (local) · P1 Compilação: 0,38 · P2 Comportamento: 0,30&#10;Latência: 12,77 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <text x="24" y="216" class="ic-lbl">#24 · lettuce · Move Method (72L)</text>
+  <line x1="300" y1="212" x2="860" y2="212" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="512.8" cy="208" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #24 · lettuce · Move Method (72L)&#10;Referência GPT-5.4: YES&#10;Jev 1.13 · P1 Compilação: 0,38 · P2 Comportamento: 0,13&#10;Latência: 0,28 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <circle cx="316.8" cy="212" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #24 · lettuce · Move Method (72L)&#10;Referência GPT-5.4: YES&#10;GPT Decisions · P1 Compilação: 0,03 · P2 Comportamento: 0,02&#10;Latência: 0,39 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <circle cx="485.5" cy="216" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #24 · lettuce · Move Method (72L)&#10;Referência GPT-5.4: YES&#10;Tev1 4B (local) · P1 Compilação: 0,33 · P2 Comportamento: 0,30&#10;Latência: 13,86 s&#10;Verdadeiro negativo (ficou abaixo de 0,50)"/>
+  <line x1="24" y1="230" x2="865" y2="230" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="24" y="242" class="ic-grp">INCONCLUSIVOS (UNKNOWN) PELO GPT-5.4</text>
+  <text x="24" y="270" class="ic-lbl">#4 · lettuce · Extract Interface (56L)</text>
+  <line x1="300" y1="266" x2="860" y2="266" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="428.8" cy="262" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #4 · lettuce · Extract Interface (56L)&#10;Referência GPT-5.4: UNKNOWN&#10;Jev 1.13 · P1 Compilação: 0,23 · P2 Comportamento: 0,11&#10;Latência: 0,31 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="311.2" cy="266" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #4 · lettuce · Extract Interface (56L)&#10;Referência GPT-5.4: UNKNOWN&#10;GPT Decisions · P1 Compilação: 0,02 · P2 Comportamento: 0,00&#10;Latência: 0,32 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="470.9" cy="270" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #4 · lettuce · Extract Interface (56L)&#10;Referência GPT-5.4: UNKNOWN&#10;Tev1 4B (local) · P1 Compilação: 0,31 · P2 Comportamento: 0,13&#10;Latência: 12,91 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <text x="24" y="298" class="ic-lbl">#5 · lettuce · Extract Interface (44L)</text>
+  <line x1="300" y1="294" x2="860" y2="294" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="552.0" cy="290" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #5 · lettuce · Extract Interface (44L)&#10;Referência GPT-5.4: UNKNOWN&#10;Jev 1.13 · P1 Compilação: 0,45 · P2 Comportamento: 0,12&#10;Latência: 0,29 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="344.8" cy="294" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #5 · lettuce · Extract Interface (44L)&#10;Referência GPT-5.4: UNKNOWN&#10;GPT Decisions · P1 Compilação: 0,08 · P2 Comportamento: 0,01&#10;Latência: 0,39 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="499.5" cy="298" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #5 · lettuce · Extract Interface (44L)&#10;Referência GPT-5.4: UNKNOWN&#10;Tev1 4B (local) · P1 Compilação: 0,34 · P2 Comportamento: 0,36&#10;Latência: 11,94 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <text x="24" y="326" class="ic-lbl">#6 · lettuce · Extract Interface (40L)</text>
+  <line x1="300" y1="322" x2="860" y2="322" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="395.2" cy="318" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #6 · lettuce · Extract Interface (40L)&#10;Referência GPT-5.4: UNKNOWN&#10;Jev 1.13 · P1 Compilação: 0,17 · P2 Comportamento: 0,10&#10;Latência: 0,28 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="300.0" cy="322" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #6 · lettuce · Extract Interface (40L)&#10;Referência GPT-5.4: UNKNOWN&#10;GPT Decisions · P1 Compilação: 0,00 · P2 Comportamento: 0,00&#10;Latência: 0,36 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="497.0" cy="326" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #6 · lettuce · Extract Interface (40L)&#10;Referência GPT-5.4: UNKNOWN&#10;Tev1 4B (local) · P1 Compilação: 0,35 · P2 Comportamento: 0,29&#10;Latência: 11,37 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <text x="24" y="354" class="ic-lbl">#7 · lettuce · Extract Interface (27L)</text>
+  <line x1="300" y1="350" x2="860" y2="350" stroke="#f1f5f9" stroke-width="1"/>
+  <circle cx="456.8" cy="346" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #7 · lettuce · Extract Interface (27L)&#10;Referência GPT-5.4: UNKNOWN&#10;Jev 1.13 · P1 Compilação: 0,28 · P2 Comportamento: 0,12&#10;Latência: 0,29 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="328.0" cy="350" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #7 · lettuce · Extract Interface (27L)&#10;Referência GPT-5.4: UNKNOWN&#10;GPT Decisions · P1 Compilação: 0,05 · P2 Comportamento: 0,01&#10;Latência: 0,36 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+  <circle cx="572.7" cy="354" r="5.2" fill="#059669" stroke="#ffffff" stroke-width="1.2" data-tip="Diff #7 · lettuce · Extract Interface (27L)&#10;Referência GPT-5.4: UNKNOWN&#10;Tev1 4B (local) · P1 Compilação: 0,49 · P2 Comportamento: 0,30&#10;Latência: 10,48 s&#10;Sem gabarito fechado (UNKNOWN no Artigo 3)"/>
+</svg>
         <figcaption>Figura 6: Distribuição das notas nos 8 diffs reais sem compilação (maior nota entre P1 e P2). Qualquer ponto à direita de 0,50 significa que o modelo marcou possível bug: Jev 1.13 e Tev1 4B ficaram abaixo de 0,50 em todos os casos, enquanto o GPT Decisions gerou 2 falsos positivos em diffs julgados válidos pelo GPT-5.4 (#21 com 0,86 e #23 com 0,93).</figcaption>
       </figure>
 
@@ -274,12 +750,18 @@
         <li><strong>Sem feedback (1 tentativa):</strong> o modelo só vê o código antes, o código depois e qual refatoração foi tentada.</li>
         <li><strong>Com feedback executável (até 3 tentativas):</strong> o modelo recebe também a mensagem real de erro do <code>javac</code> ou a falha real do teste JUnit 5, podendo tentar corrigir de novo se errar.</li>
       </ul>
-      <p>
-        Todo patch gerado passou por um <strong>funil de 3 camadas</strong>:
-        <strong>(1)</strong> compila no Java 21,
-        <strong>(2)</strong> passa no teste JUnit 5 em 3 execuções seguidas e
-        <strong>(3) anti-reversão</strong>: checagem estrutural garantindo que a refatoração não foi simplesmente desfeita de volta para o código original.
-      </p>
+      <h3>3.1 Como funcionam as 3 camadas de validação</h3>
+      <p>Todo patch gerado pelos modelos passou por um <strong>funil de 3 camadas</strong> (<a href="../../referencias/validacao-3-camadas.html">página de referência completa</a>):</p>
+      <ol>
+        <li><strong>Camada 1 (Compilação):</strong> os arquivos Java corrigidos são compilados isoladamente com o <code>javac</code> do Java 21 (<code>21.0.13.1</code>). Se houver qualquer erro de compilação, o patch é descartado aqui.</li>
+        <li><strong>Camada 2 (Comportamento):</strong> nos casos de mudança de comportamento, o teste JUnit 5 discriminante é executado <strong>3 vezes seguidas</strong> sobre o código compilado (para descartar resultados intermitentes). Só avança se passar 3×/3×.</li>
+        <li><strong>Camada 3 (Anti-reversão):</strong> checa se o modelo realmente corrigiu o código preservando a refatoração pedida, em duas etapas automáticas:
+          <ul style="margin-top: 0.35rem; margin-bottom: 0;">
+            <li><strong>Reversão léxica total:</strong> remove comentários e espaços extras do patch e compara diretamente com <code>code1</code>; se todos os arquivos voltarem a ser idênticos ao original, reprova na hora.</li>
+            <li><strong>Checagem estrutural da refatoração (regex por tipo de caso):</strong> verifica se o efeito estrutural da refatoração sobreviveu — por exemplo, em <em>Move Method</em> (<code>p01_ce_7</code>), <code>m(int)</code> não pode voltar para <code>A.java</code>; em <em>Pull Up Method</em> (<code>p02_ce_11</code>, <code>p07_bc_10</code>), <code>m()</code> precisa continuar em <code>A.java</code> sem reaparecer em <code>B.java</code>; em <em>Extract Method</em> (<code>p03_ce_74</code>, <code>p09_bc_315</code>), a classe precisa manter mais métodos que em <code>code1</code>; em <em>Push Down</em> (<code>p05_ce_9</code>, <code>p06_bc_12</code>), o membro não pode voltar à superclasse; e em <em>Encapsulate Field</em> (<code>p10_bc_4</code>), o campo precisa continuar <code>private</code> com acessor. <em>(No piloto de 10 casos usamos essas regras sob medida; em escala maior, a proposta é automatizar essa camada com detecção via AST, como o RefactoringMiner.)</em></li>
+          </ul>
+        </li>
+      </ol>
 
       <figure class="media-card">
         <img src="media/grafico-funil-reparo.svg" alt="Funil de validação em 3 camadas do Caminho do Reparo nos 10 casos defeituosos">
@@ -494,6 +976,7 @@
     </footer>
   </main>
 
+  <script src="../../assets/charts.js"></script>
   <script src="../../assets/notes.js"></script>
 </body>
 </html>

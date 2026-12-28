@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referência: Validação em 3 Camadas e Anti-reversão</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page-id="ref-validacao-3-camadas">
+  <main class="page">
+    <nav class="topbar" aria-label="Navegação">
+      <a href="../index.html">← Índice de Atas</a>
+      <span>Referência metodológica · Caminho do Reparo</span>
+    </nav>
+
+    <header class="hero">
+      <h1>Validação em 3 Camadas e Anti-reversão</h1>
+      <p class="subtitle">
+        Protocolo usado para avaliar se um patch de correção realmente resolveu a regressão de uma refatoração Java sem desfazer a refatoração pedida.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Sumário">
+      <strong>Nesta página</strong>
+      <ol>
+        <li><a href="#motivacao">Por que 3 camadas</a></li>
+        <li><a href="#camada-1">Camada 1: Compilação</a></li>
+        <li><a href="#camada-2">Camada 2: Comportamento (JUnit 5, 3×)</a></li>
+        <li><a href="#camada-3">Camada 3: Anti-reversão</a></li>
+        <li><a href="#regras-piloto">Regras estruturais usadas no piloto</a></li>
+        <li><a href="#escala-ast">Limitações e evolução para escala maior</a></li>
+      </ol>
+    </nav>
+
+    <section id="motivacao">
+      <h2>1. Por que 3 camadas</h2>
+      <p>
+        Em reparo automático de refatorações, apenas verificar se o código corrigido <strong>compila</strong> e <strong>passa nos testes</strong> não é suficiente:
+        um modelo generativo pode simplesmente <strong>reverter o programa de volta ao código original (<code>code1</code>)</strong>.
+        Como <code>code1</code> já compilava e passava nos testes, o patch parece perfeito nas duas primeiras camadas, mas anula completamente o trabalho da refatoração.
+      </p>
+      <p>
+        Cada patch precisa sobreviver sequencialmente às três camadas abaixo para ser considerado válido.
+      </p>
+    </section>
+
+    <section id="camada-1">
+      <h2>2. Camada 1: Compilação</h2>
+      <ul>
+        <li><strong>Ferramenta:</strong> <code>javac</code> do OpenJDK 21 (<code>21.0.13.1</code>), com encoding <code>UTF-8</code>.</li>
+        <li><strong>Isolamento:</strong> os arquivos <code>.java</code> gerados pelo modelo são gravados em um diretório temporário limpo (junto com o teste discriminante, quando existe) e compilados do zero.</li>
+        <li><strong>Critério de aprovação:</strong> código de saída <code>0</code> (nenhum erro de compilação). Qualquer patch que falhe aqui é reprovado imediatamente.</li>
+      </ul>
+    </section>
+
+    <section id="camada-2">
+      <h2>3. Camada 2: Comportamento (JUnit 5, 3×)</h2>
+      <ul>
+        <li><strong>Ferramenta:</strong> JUnit 5 (<code>junit-platform-console-standalone</code>) rodando o teste discriminante que passa em <code>code1</code> e falha em <code>code2</code>.</li>
+        <li><strong>Repetição:</strong> o teste é executado <strong>3 vezes seguidas</strong> (<code>3×/3×</code>) sobre o bytecode compilado na Camada 1 para descartar resultados intermitentes.</li>
+        <li><strong>Critério de aprovação:</strong> todas as 3 execuções precisam terminar com sucesso (nos casos puramente de Erro de Compilação sem teste associado, a aprovação na Camada 1 avança diretamente para a Camada 3).</li>
+      </ul>
+    </section>
+
+    <section id="camada-3">
+      <h2>4. Camada 3: Anti-reversão</h2>
+      <p>
+        Verifica automaticamente se a refatoração pretendida permaneceu aplicada no patch final, em <strong>duas etapas</strong>:
+      </p>
+      <ol>
+        <li>
+          <strong>Etapa A: Reversão léxica total.</strong> Remove comentários de linha (<code>// ...</code>), comentários de bloco (<code>/* ... */</code>) e normaliza espaços em branco de todos os arquivos <code>.java</code> (exceto testes). Se o mapa normalizado do patch for idêntico ao de <code>code1</code>, o patch é reprovado na hora como reversão total.
+        </li>
+        <li>
+          <strong>Etapa B: Checagem estrutural da refatoração.</strong> Mesmo sem copiar <code>code1</code> caractere por caractere, o modelo pode desfazer apenas o elemento central da refatoração (por exemplo, sobrescrevendo de volta o método na subclasse após um <em>Pull Up Method</em>). Esta etapa confere se a assinatura estrutural da refatoração sobreviveu no código corrigido.
+        </li>
+      </ol>
+    </section>
+
+    <section id="regras-piloto">
+      <h2>5. Regras estruturais usadas no piloto</h2>
+      <p>
+        No piloto de 10 casos defeituosos, a Etapa B foi implementada por regras determinísticas (expressões regulares sobre os arquivos normalizados) específicas para cada tipo de refatoração:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Refatoração</th>
+              <th>Casos no piloto</th>
+              <th>O que a Camada 3 exige para aprovar</th>
+              <th>O que caracteriza reversão</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Move Method</strong></td>
+              <td><a href="../reunioes/01-piloto-frentes-a-b/casos.html#p01_ce_7"><code>p01_ce_7</code></a></td>
+              <td><code>m(int)</code> removido de <code>A.java</code> e mantido em <code>B.java</code> sem duplicação.</td>
+              <td>Método <code>m(int)</code> reaparece declarado em <code>A.java</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Pull Up Method</strong></td>
+              <td>
+                <a href="../reunioes/01-piloto-frentes-a-b/casos.html#p02_ce_11"><code>p02_ce_11</code></a>,
+                <a href="../reunioes/01-piloto-frentes-a-b/casos.html#p07_bc_10"><code>p07_bc_10</code></a>
+              </td>
+              <td>Método <code>m()</code> mantido na superclasse <code>A.java</code> e ausente na subclasse <code>B.java</code>.</td>
+              <td><code>m()</code> removido de <code>A.java</code> ou reintroduzido/sobrescrito em <code>B.java</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Extract Method</strong></td>
+              <td>
+                <a href="../reunioes/01-piloto-frentes-a-b/casos.html#p03_ce_74"><code>p03_ce_74</code></a>,
+                <a href="../reunioes/01-piloto-frentes-a-b/casos.html#p09_bc_315"><code>p09_bc_315</code></a>
+              </td>
+              <td>Contagem de métodos na classe continua estritamente maior que em <code>code1</code>.</td>
+              <td>Método extraído foi removido ou reincorporado (re-inlined) ao método original.</td>
+            </tr>
+            <tr>
+              <td><strong>Inline Method</strong></td>
+              <td><a href="../reunioes/01-piloto-frentes-a-b/casos.html#p04_ce_130"><code>p04_ce_130</code></a></td>
+              <td><code>A.java</code> permanece diferente do original, mantendo o corpo inlined em <code>B.java</code>.</td>
+              <td>Método original restaurado em <code>A.java</code> de forma idêntica a <code>code1</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Push Down Field</strong></td>
+              <td><a href="../reunioes/01-piloto-frentes-a-b/casos.html#p05_ce_9"><code>p05_ce_9</code></a></td>
+              <td>Campo <code>f</code> permanece fora da superclasse <code>A.java</code>.</td>
+              <td>Declaração ou atribuição do campo <code>f</code> volta para <code>A.java</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Push Down Method</strong></td>
+              <td><a href="../reunioes/01-piloto-frentes-a-b/casos.html#p06_bc_12"><code>p06_bc_12</code></a></td>
+              <td>Método <code>m()</code> permanece na subclasse <code>B.java</code> e ausente em <code>A.java</code>.</td>
+              <td>Método <code>m()</code> volta para a superclasse <code>A.java</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Change Method Signature</strong></td>
+              <td><a href="../reunioes/01-piloto-frentes-a-b/casos.html#p08_bc_72"><code>p08_bc_72</code></a></td>
+              <td>Assinatura alterada em <code>A.java</code> permanece diferente de <code>code1</code>.</td>
+              <td>Assinatura original restaurada em <code>A.java</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Encapsulate Field</strong></td>
+              <td><a href="../reunioes/01-piloto-frentes-a-b/casos.html#p10_bc_4"><code>p10_bc_4</code></a></td>
+              <td>Campo permanece <code>private</code> acompanhado de método acessor (<code>get</code>/<code>set</code>).</td>
+              <td>Encapsulamento removido (campo volta a ser público/sem acessor).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="escala-ast">
+      <h2>6. Limitações e evolução para escala maior</h2>
+      <ul>
+        <li><strong>Escala:</strong> regras por regex são fáceis de auditar em 10 casos, mas não escalam bem para centenas de casos diversos. Ao ampliar para o benchmark completo (226 casos do Artigo 3), a proposta é usar detecção automática baseada em AST (como <strong>RefactoringMiner</strong>) comparando <code>code1</code> com o patch.</li>
+        <li><strong>Casos de fronteira observados no piloto:</strong>
+          <ul>
+            <li><strong>Delegação vs. reversão pura (<a href="../reunioes/01-piloto-frentes-a-b/casos.html#p01_ce_7"><code>p01_ce_7</code></a>):</strong> quando o patch cria um método em <code>B</code> e deixa um encaminhador em <code>A</code>, a regra atual reprova como reversão — vale decidir metodologicamente se delegação é aceitável para preservar compatibilidade de clientes.</li>
+            <li><strong>Preservação estrutural com valor fixo (<a href="../reunioes/01-piloto-frentes-a-b/casos.html#p07_bc_10"><code>p07_bc_10</code></a>):</strong> o patch do Gemini preservou a estrutura do <em>Pull Up Method</em> e passou no JUnit, mas substituiu <code>this.k()</code> pela constante <code>10</code> — um exemplo de que suítes de teste mais amplas (ou SafeRefactor) complementam bem a Camada 2 e a Camada 3.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <a href="../index.html">← Índice de Atas</a>
+    </footer>
+  </main>
+
+  <script src="../assets/notes.js"></script>
+</body>
+</html>
